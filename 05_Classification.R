@@ -2,7 +2,14 @@
 # MTH 420 Final Project: Predicting NHL Skater Salaries
 # 05_classification.R: logistic regression classification
 #
-# Goal: Predict whether a player's salary is above or below the median.
+# Goal: Predict whether a player's salary is above the median ($3M).
+#
+# ADDED: explanation of the two models
+#   Main model:       stats + player traits (no contract length)
+#   Comparison model: same, plus contract length
+#   Contract length is partly a RESULT of salary (teams give long deals to
+#   players they pay a lot), so the main model leaves it out. The comparison
+#   shows how much it adds.
 #
 # Input:  data/clean_stats.csv
 # Output: output/*.csv, figures/*.png
@@ -18,20 +25,24 @@ suppressPackageStartupMessages({
 
 df <- read_csv("data/clean_stats.csv", show_col_types = FALSE) |>
   mutate(
-    Pos = factor(Pos, levels = c("C", "LW", "RW", "D")),
+    Pos        = factor(Pos, levels = c("C", "LW", "RW", "D")),
     Conference = factor(Conference),
-    Award = factor(Award, levels = c("No", "Yes"))
+    Award      = factor(Award, levels = c("No", "Yes"))
   )
 
 stopifnot(nrow(df) == 698)
 
-dir.create("output", showWarnings = FALSE)
+dir.create("output",  showWarnings = FALSE)
 dir.create("figures", showWarnings = FALSE)
+
+theme_set(theme_minimal(base_size = 12))
+
 
 # -----------------------------------------------------------------------------
 # 1. Create binary salary outcome
+#   ADDED: note on ties - players paid exactly the median ($3M, 19 players)
+#   are counted as "No".
 # -----------------------------------------------------------------------------
-
 salary_median <- median(df$AAV)
 
 df <- df |>
@@ -44,128 +55,153 @@ df <- df |>
 
 cat("\n===== Salary classification groups =====\n")
 cat("Median salary:", dollar(salary_median), "\n")
+# ADDED: print how many players sit exactly at the median
+cat("Players paid exactly the median (counted as No):",
+    sum(df$AAV == salary_median), "\n")
 print(table(df$AboveMedian))
 
-# -----------------------------------------------------------------------------
-# 2. Split data into training and testing sets
-# -----------------------------------------------------------------------------
 
+# -----------------------------------------------------------------------------
+# 2. Train / test split (70 / 30)
+#   ADDED: Use the SAME seed and the same sample() call in 04_regression.R so the
+#   regression and the classification are tested on the same players.
+# -----------------------------------------------------------------------------
 set.seed(420)
 
-train_index <- sample(
-  seq_len(nrow(df)),
-  size = floor(0.70 * nrow(df))
-)
+train_index <- sample(seq_len(nrow(df)), size = floor(0.70 * nrow(df)))
 
 train <- df[train_index, ]
 test  <- df[-train_index, ]
 
-# -----------------------------------------------------------------------------
-# 3. Logistic regression model
-# -----------------------------------------------------------------------------
+# ADDED: check the size and class balance of each set
+cat("\nTraining set:", nrow(train), "players | Test set:", nrow(test), "players\n")
+cat("Above-median share - train:", round(mean(train$AboveMedian == "Yes"), 3),
+    "| test:", round(mean(test$AboveMedian == "Yes"), 3), "\n")
 
-logistic_model <- glm(
-  AboveMedian ~ PPG_rate + ATOI.min + Age +
-    Pos + Conference + Award + Length,
-  data = train,
-  family = binomial
-)
 
-cat("\n===== Logistic regression results =====\n")
+# -----------------------------------------------------------------------------
+# 3. Logistic regression models
+# -----------------------------------------------------------------------------
+# CHANGED: main model no longer includes Length (it is partly caused by salary)
+main_formula <- AboveMedian ~ PPG_rate + ATOI.min + Age + Pos + Conference + Award
+# ADDED: comparison model that keeps Length, to show how much it adds
+full_formula <- update(main_formula, . ~ . + Length)
+
+logistic_model <- glm(main_formula, data = train, family = binomial)
+logistic_len   <- glm(   # ADDED
+  full_formula, data = train, family = binomial)
+
+cat("\n===== Main logistic regression (no contract length) =====\n")
 print(summary(logistic_model))
 
-# Odds ratios
-odds_ratios <- exp(coef(logistic_model))
-
-cat("\n===== Odds ratios =====\n")
-print(round(odds_ratios, 3))
 
 # -----------------------------------------------------------------------------
-# 4. Predictions and confusion matrix
+# 4. Odds ratios with 95% confidence intervals
+#   CHANGED: odds ratios now come with 95% CIs and p-values (was ORs only)
+#   OR > 1: the variable raises the odds of being above the median.
+#   OR < 1: it lowers them. A CI that includes 1 = not significant.
+#   Caution: predictors overlap (ice time absorbs much of the scoring effect),
+#   so use this model for how well it CLASSIFIES; use the regression in
+#   04_regression.R for which stats matter.
 # -----------------------------------------------------------------------------
+or_table <- exp(cbind(OR = coef(logistic_model), confint.default(logistic_model)))
+colnames(or_table) <- c("OR", "CI_lower", "CI_upper")
 
-probabilities <- predict(
-  logistic_model,
-  newdata = test,
-  type = "response"
-)
+or_tab <- as_tibble(or_table, rownames = "Term") |>
+  filter(Term != "(Intercept)") |>
+  mutate(p_value = summary(logistic_model)$coefficients[-1, "Pr(>|z|)"])
 
-predictions <- factor(
-  if_else(probabilities >= 0.50, "Yes", "No"),
-  levels = c("No", "Yes")
-)
+cat("\n===== Odds ratios (95% CI) =====\n")
+print(or_tab |> mutate(across(where(is.numeric), \(x) round(x, 3))), width = Inf)
+write_csv(or_tab, "output/classification_odds_ratios.csv")
 
-confusion <- table(
-  Actual = test$AboveMedian,
-  Predicted = predictions
-)
+# ADDED: points-per-game odds ratio rescaled to +0.1 PPG
+# Points per game is measured in whole points per game, so its OR is per
+# +1.0 PPG - a huge jump in hockey. This rescales it to +0.1 PPG.
+ppg_coef <- coef(logistic_model)["PPG_rate"]
+ppg_ci   <- confint.default(logistic_model)["PPG_rate", ]
+cat(sprintf("\nOdds ratio per +0.1 points per game: %.3f (95%% CI %.3f to %.3f)\n",
+            exp(0.1 * ppg_coef), exp(0.1 * ppg_ci[1]), exp(0.1 * ppg_ci[2])))
 
-cat("\n===== Confusion matrix =====\n")
-print(confusion)
 
 # -----------------------------------------------------------------------------
-# 5. Classification performance
+# 5. Predictions, confusion matrix, and performance on the test set
 # -----------------------------------------------------------------------------
+# CHANGED: the original prediction / confusion matrix / accuracy / AUC code is
+# wrapped in a function so it can be run on both models. The math is the same.
+evaluate <- function(model, test_data, threshold = 0.50) {
+  probs <- predict(model, newdata = test_data, type = "response")
+  preds <- factor(if_else(probs >= threshold, "Yes", "No"), levels = c("No", "Yes"))
+  cm    <- table(Actual = test_data$AboveMedian, Predicted = preds)
+  
+  TN <- cm["No",  "No"];  TP <- cm["Yes", "Yes"]
+  FP <- cm["No",  "Yes"]; FN <- cm["Yes", "No"]
+  
+  roc_obj <- roc(test_data$AboveMedian, probs, levels = c("No", "Yes"),
+                 direction = "<", quiet = TRUE)   # ADDED: direction = "<"
+  
+  list(
+    probs = probs,
+    cm    = cm,
+    roc   = roc_obj,
+    metrics = tibble(
+      Accuracy    = (TP + TN) / sum(cm),
+      Sensitivity = TP / (TP + FN),   # above-median players correctly found
+      Specificity = TN / (TN + FP),   # below-median players correctly found
+      AUC         = as.numeric(auc(roc_obj))
+    )
+  )
+}
 
-TN <- confusion["No", "No"]
-TP <- confusion["Yes", "Yes"]
-FP <- confusion["No", "Yes"]
-FN <- confusion["Yes", "No"]
+res_main <- evaluate(logistic_model, test)
+res_len  <- evaluate(logistic_len,   test)
 
-accuracy <- (TP + TN) / sum(confusion)
-sensitivity <- TP / (TP + FN)
-specificity <- TN / (TN + FP)
+cat("\n===== Confusion matrix (main model, test set) =====\n")
+print(res_main$cm)
 
-# ROC curve and AUC
-roc_model <- roc(
-  test$AboveMedian,
-  probabilities,
-  levels = c("No", "Yes"),
-  quiet = TRUE
-)
+# ADDED: baseline accuracy to compare the model against
+# Baseline: always guessing the most common class in the training set
+baseline <- max(mean(test$AboveMedian == "Yes"), mean(test$AboveMedian == "No"))
 
-auc_value <- as.numeric(auc(roc_model))
+# CHANGED: results table now shows both models side by side
+results <- bind_rows(
+  res_main$metrics |> mutate(Model = "Main (no contract length)"),
+  res_len$metrics  |> mutate(Model = "With contract length")
+) |>
+  relocate(Model)
 
-cat("\n===== Classification performance =====\n")
-cat("Accuracy:", round(accuracy, 3), "\n")
-cat("Sensitivity:", round(sensitivity, 3), "\n")
-cat("Specificity:", round(specificity, 3), "\n")
-cat("AUC:", round(auc_value, 3), "\n")
+cat("\n===== Classification performance (test set) =====\n")
+print(results |> mutate(across(where(is.numeric), \(x) round(x, 3))), width = Inf)
+cat(sprintf("Baseline accuracy (always guess the larger group): %.3f\n", baseline))
+
+write_csv(results, "output/classification_results.csv")
+write_csv(as.data.frame(res_main$cm), "output/confusion_matrix.csv")   # ADDED
+
 
 # -----------------------------------------------------------------------------
 # 6. ROC curve
+#   CHANGED (must fix): legacy.axes = TRUE puts the false positive rate (1 - specificity) on the
+#   x-axis, running 0 to 1, so the axis label is now correct.
+#   CHANGED (must fix): the dashed diagonal now uses intercept = 0 (was 1).
+#   CHANGED: both models are drawn on the same plot.
+#   The dashed diagonal is a coin flip (AUC = 0.5).
 # -----------------------------------------------------------------------------
-
-p_roc <- ggroc(roc_model) +
-  geom_abline(intercept = 1, slope = 1, linetype = "dashed") +
+p_roc <- ggroc(list("Main (no length)"     = res_main$roc,
+                    "With contract length" = res_len$roc),
+               legacy.axes = TRUE, linewidth = 1) +
+  geom_abline(intercept = 0, slope = 1, linetype = "dashed", color = "grey50") +
+  scale_color_manual(values = c("#0072B2", "#E69F00")) +
+  coord_equal() +
   labs(
-    title = "ROC Curve: NHL Salary Classification",
-    subtitle = paste("AUC =", round(auc_value, 3)),
-    x = "False positive rate",
-    y = "True positive rate"
-  ) +
-  theme_minimal()
+    title    = "ROC curve: above vs. below median salary",
+    subtitle = sprintf("Test set AUC: main = %.3f, with length = %.3f",
+                       res_main$metrics$AUC, res_len$metrics$AUC),
+    x = "False positive rate (1 - specificity)",
+    y = "True positive rate (sensitivity)",
+    color = "Model"
+  )
 
-ggsave(
-  "figures/roc_classification.png",
-  p_roc,
-  width = 7, height = 5, dpi = 300, bg = "white"
-)
-
-# -----------------------------------------------------------------------------
-# 7. Save classification results
-# -----------------------------------------------------------------------------
-
-classification_results <- tibble(
-  Accuracy = accuracy,
-  Sensitivity = sensitivity,
-  Specificity = specificity,
-  AUC = auc_value
-)
-
-write_csv(
-  classification_results,
-  "output/classification_results.csv"
-)
+ggsave("figures/roc_classification.png", p_roc,
+       width = 7, height = 6, dpi = 300, bg = "white")
 
 message("\nClassification results saved to output/ and figures/")
