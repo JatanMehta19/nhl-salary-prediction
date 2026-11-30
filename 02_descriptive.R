@@ -144,7 +144,7 @@ ggsave("figures/hist_salary_log.png", p_hist_log, width = 7, height = 4.5, dpi =
 # -----------------------------------------------------------------------------
 p_box <- ggplot(df, aes(Pos, log_AAV, fill = Pos)) +
   geom_boxplot(alpha = 0.7, outlier.shape = NA) +
-  geom_jitter(width = 0.15, alpha = 0.25, size = 0.8) +
+  geom_jitter(position = position_jitter(width = 0.15, seed = 420), alpha = 0.25, size = 0.8) +
   scale_fill_manual(values = pos_colors, guide = "none") +
   scale_y_continuous(
     sec.axis = sec_axis(~ exp(.), name = "Salary",
