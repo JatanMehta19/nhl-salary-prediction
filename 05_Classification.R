@@ -31,6 +31,9 @@ df <- read_csv("data/clean_stats.csv", show_col_types = FALSE) |>
   )
 
 stopifnot(nrow(df) == 698)
+# ADDED (ELC): the entry-level contract flag comes from 01_clean_data.R
+if (!"ELC" %in% names(df)) stop("No ELC column - re-run 01_clean_data.R first.")
+df <- df |> mutate(ELC = factor(ELC, levels = c("No", "Yes")))
 
 dir.create("output",  showWarnings = FALSE)
 dir.create("figures", showWarnings = FALSE)
@@ -56,6 +59,9 @@ df <- df |>
 cat("\n===== Salary classification groups =====\n")
 cat("Median salary:", dollar(salary_median), "\n")
 # ADDED: print how many players sit exactly at the median
+# ADDED (ELC): show that every ELC player is below the median
+cat("Entry-level players above the median:",
+    sum(df$ELC == "Yes" & df$AboveMedian == "Yes"), "of", sum(df$ELC == "Yes"), "\n")
 cat("Players paid exactly the median (counted as No):",
     sum(df$AAV == salary_median), "\n")
 print(table(df$AboveMedian))
@@ -83,6 +89,10 @@ cat("Above-median share - train:", round(mean(train$AboveMedian == "Yes"), 3),
 # 3. Logistic regression models
 # -----------------------------------------------------------------------------
 # CHANGED: main model no longer includes Length (it is partly caused by salary)
+# NOTE (ELC): ELC is NOT in this model on purpose. Every entry-level player
+# earns under $1M, so all 85 are below the median - ELC predicts the class
+# perfectly ("perfect separation"), and logistic regression cannot estimate
+# its effect (the odds ratio comes out as 0 with an infinite CI).
 main_formula <- AboveMedian ~ PPG_rate + ATOI.min + Age + Pos + Conference + Award
 # ADDED: comparison model that keeps Length, to show how much it adds
 full_formula <- update(main_formula, . ~ . + Length)

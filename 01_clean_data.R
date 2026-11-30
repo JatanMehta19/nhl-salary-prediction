@@ -226,14 +226,81 @@ df <- df |>
     Award      = factor(if_else(is.na(Awards), "No", "Yes"),
                         levels = c("No", "Yes")),  # any votes / All-Star
     Pos        = factor(Pos, levels = c("C", "LW", "RW", "D")),
-    Conference = factor(Conference)
+    Conference = factor(Conference),
+    # ADDED (ELC): entry-level contract flag. The data has no contract-type
+    # column, so this rule approximates it: age 24 or under, AAV $1M or less,
+    # and a contract of 3 years or shorter. ELC pay is capped by league rules.
+    ELC        = factor(if_else(Age <= 24 & AAV <= 1e6 & Length <= 3, "Yes", "No"),
+                        levels = c("No", "Yes"))
   )
+
+# ADDED (ELC): manual corrections after checking contracts.
+#   The rule above flags 85 players. Checking each contract showed 39 of them
+#   are NOT on an entry-level deal: 24 signed a new contract after their ELC
+#   (the AAV in the data is that newer deal) and 15 were already past their
+#   rookie deal. The flag describes the contract that is IN the data.
+#   ELC_fix = "No"  -> flagged by the rule but not an ELC
+#   ELC_fix = "Yes" -> missed by the rule but is an ELC (none found so far)
+#   Names use the accent-free spelling (Player.ascii), like step 8.
+elc_fixes <- tribble(
+  ~Player.ascii,                 ~Age, ~ELC_fix,
+  "Aatu Raty",                    22, "No",   # new contract after ELC
+  "Adam Boqvist",                 24, "No",   # new contract after ELC
+  "Adam Edstrom",                 24, "No",   # new contract after ELC
+  "Adam Wilsby",                  24, "No",   # new contract after ELC
+  "Emil Martinsen Lilleberg",     23, "No",   # new contract after ELC
+  "Hendrix Lapierre",             22, "No",   # new contract after ELC
+  "Henry Thrun",                  23, "No",   # new contract after ELC
+  "Jack Thompson",                22, "No",   # new contract after ELC
+  "Jackson LaCombe",              24, "No",   # new contract after ELC
+  "Jakob Pelletier",              23, "No",   # new contract after ELC
+  "John Beecher",                 23, "No",   # new contract after ELC
+  "Landon Slaggert",              22, "No",   # new contract after ELC
+  "Mackie Samoskevich",           22, "No",   # new contract after ELC
+  "Marat Khusnutdinov",           22, "No",   # new contract after ELC
+  "Matt Rempe",                   22, "No",   # new contract after ELC
+  "Mavrik Bourque",               23, "No",   # new contract after ELC
+  "Max Sasson",                   24, "No",   # new contract after ELC
+  "Mikael Pyyhtia",               23, "No",   # new contract after ELC
+  "Nikita Nesterenko",            23, "No",   # new contract after ELC
+  "Oliver Wahlstrom",             24, "No",   # new contract after ELC
+  "Sam Colangelo",                23, "No",   # new contract after ELC
+  "Shakir Mukhamadullin",         23, "No",   # new contract after ELC
+  "Tyson Kozak",                  22, "No",   # new contract after ELC
+  "Victor Mancini",               22, "No",   # new contract after ELC
+  "Alex Turcotte",                23, "No",   # past rookie deal
+  "Cole Schwindt",                23, "No",   # past rookie deal
+  "David Gustafsson",             24, "No",   # past rookie deal
+  "Jacob Bernard-Docker",         24, "No",   # past rookie deal
+  "Jakub Lauko",                  24, "No",   # past rookie deal
+  "Jordan Harris",                24, "No",   # past rookie deal
+  "Kaedan Korczak",               24, "No",   # past rookie deal
+  "Louis Crevier",                23, "No",   # past rookie deal
+  "Matthew Kessel",               24, "No",   # past rookie deal
+  "Oskar Back",                   24, "No",   # past rookie deal
+  "Rasmus Kupari",                24, "No",   # past rookie deal
+  "Tyler Tucker",                 24, "No",   # past rookie deal
+  "Vasily Podkolzin",             23, "No",   # past rookie deal
+  "Vladislav Kolyachonok",        23, "No",   # past rookie deal
+  "Zachary Jones",                24, "No"    # past rookie deal
+)
+
+df <- df |>
+  left_join(elc_fixes, by = c("Player.ascii", "Age")) |>
+  mutate(ELC = factor(coalesce(ELC_fix, as.character(ELC)),
+                      levels = c("No", "Yes"))) |>
+  select(-ELC_fix)
+
+# Every correction must match a player, and 85 - 39 = 46 should remain
+stopifnot(nrow(anti_join(elc_fixes, df, by = c("Player.ascii", "Age"))) == 0)
+stopifnot(sum(df$ELC == "Yes") == 46)
+message(sum(df$ELC == "Yes"), " players flagged as entry-level after fixes.")
 
 analysis <- df |>
   select(
     Player.name, Age, Team,                       # identifiers / context
     log_AAV, AAV,                                 # outcome (+ raw salary)
-    Pos, Conference, Award,                       # categorical predictors
+    Pos, Conference, Award, ELC,                  # categorical predictors
     GP, PPG_rate, G, A, `+/-`, PIM, SOG,          # continuous predictors
     ATOI.min, BLK, HIT, TAKE, GIVE, Length
   )
@@ -248,7 +315,7 @@ if (n_unassigned > 0) {
           paste(analysis$Player.name[is.na(analysis$Pos)], collapse = ", "))
 }
 
-model_vars <- c("log_AAV", "Conference", "Award", "Age", "GP", "PPG_rate",
+model_vars <- c("log_AAV", "Conference", "Award", "ELC", "Age", "GP", "PPG_rate",
                 "G", "A", "+/-", "PIM", "SOG", "ATOI.min", "BLK", "HIT",
                 "TAKE", "GIVE", "Length")
 na_counts <- colSums(is.na(analysis[model_vars]))

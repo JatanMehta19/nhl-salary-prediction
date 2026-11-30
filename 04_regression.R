@@ -28,8 +28,6 @@
 #
 # =============================================================================
 
-
-
 suppressPackageStartupMessages({
   library(dplyr)
   library(tidyr)
@@ -48,6 +46,9 @@ df <- read_csv("data/clean_stats.csv", show_col_types = FALSE) |>
   )
 
 stopifnot(nrow(df) == 698)
+# ADDED (ELC): the entry-level contract flag comes from 01_clean_data.R
+if (!"ELC" %in% names(df)) stop("No ELC column - re-run 01_clean_data.R first.")
+df <- df |> mutate(ELC = factor(ELC, levels = c("No", "Yes")))
 dir.create("output",  showWarnings = FALSE)
 dir.create("figures", showWarnings = FALSE)
 
@@ -84,9 +85,10 @@ write_csv(cor_tab, "output/correlations_log_salary.csv")
 
 
 # =============================================================================
-# 2. Full model: log salary on all 17 predictors
+# 2. Full model: log salary on all predictors (17 from the proposal + ELC)
 # =============================================================================
-full_formula <- log_AAV ~ Pos + Conference + Award + Age + GP + PPG_rate +
+# CHANGED (ELC): ELC added as a predictor (18 predictors now)
+full_formula <- log_AAV ~ Pos + Conference + Award + ELC + Age + GP + PPG_rate +
   G + A + PlusMinus + PIM + SOG + ATOI.min + BLK + HIT + TAKE + GIVE + Length
 
 full_model <- lm(full_formula, data = df)
@@ -125,10 +127,11 @@ write_csv(vif_full, "output/vif_full_model.csv")
 # =============================================================================
 # 3. Reduced model by stepwise selection (AIC, both directions)
 #   Position and points per game are kept in every candidate model, because
-#   the hypotheses are about them.
+#   the hypotheses are about them. ELC is also kept (ADDED), since it controls
+#   for rookie-scale contracts that league rules cap.
 # =============================================================================
 reduced_model <- step(full_model,
-                      scope = list(lower = ~ Pos + PPG_rate, upper = full_formula),
+                      scope = list(lower = ~ Pos + PPG_rate + ELC, upper = full_formula),
                       direction = "both", trace = 0)
 
 cat("\n===== 3. Reduced model (stepwise AIC) =====\n")
@@ -169,6 +172,32 @@ model_compare <- tibble(
 cat("\n----- Full vs. reduced -----\n")
 print(model_compare |> mutate(across(where(is.numeric), \(x) round(x, 3))))
 write_csv(model_compare, "output/model_comparison.csv")
+
+
+# -----------------------------------------------------------------------------
+# ADDED (ELC): how much does the entry-level contract flag change the model?
+#   Compare the reduced model with and without ELC.
+#   Residual checks showed young players on entry-level deals were badly
+#   over-predicted, which is why ELC was added after the proposal.
+# -----------------------------------------------------------------------------
+no_elc_model <- update(reduced_model, . ~ . - ELC)
+elc_F <- anova(no_elc_model, reduced_model)
+b_elc <- coef(reduced_model)["ELCYes"]
+ci_elc <- confint(reduced_model)["ELCYes", ]
+
+cat("\n===== ELC effect =====\n")
+cat(sprintf("Players on entry-level contracts: %d of %d\n", sum(df$ELC == "Yes"), nrow(df)))
+cat(sprintf("ELC coefficient = %.3f -> %+.1f%% salary vs. same stats on a regular deal (95%% CI %+.1f%% to %+.1f%%)\n",
+            b_elc, pct(b_elc), pct(ci_elc[1]), pct(ci_elc[2])))
+cat(sprintf("Partial F-test for ELC: F = %.2f, p %s\n", elc_F$F[2], p_str(elc_F$`Pr(>F)`[2])))
+
+elc_compare <- tibble(
+  Model  = c("Reduced without ELC", "Reduced with ELC"),
+  Adj_R2 = c(summary(no_elc_model)$adj.r.squared, summary(reduced_model)$adj.r.squared),
+  AIC    = c(AIC(no_elc_model), AIC(reduced_model))
+)
+print(elc_compare |> mutate(across(where(is.numeric), \(x) round(x, 3))))
+write_csv(elc_compare, "output/elc_comparison.csv")
 
 
 # =============================================================================
@@ -372,6 +401,19 @@ print(top_cooks |> mutate(AAV = dollar(AAV), across(where(is.numeric), \(x) roun
       width = Inf)
 write_csv(top_cooks, "output/top_cooks_distance.csv")
 
+# Every player (all 698) with predicted vs. actual salary from the reduced
+# model fit on the full dataset, sorted from most overpaid to most underpaid.
+# Note: these players were also used to fit the model, so this is for
+# exploring, not for judging accuracy (that is what the test set in part 7 is for).
+diag_df |>
+  transmute(Player.name, Team, Pos, Age, ELC, GP,   # ELC ADDED
+            PPG_rate = round(PPG_rate, 2), ATOI.min = round(ATOI.min, 1), Length,
+            Actual_AAV = AAV, Predicted_AAV = round(exp(Fitted)),
+            Difference = round(AAV - exp(Fitted)),
+            Pct_off = round(100 * (exp(Residual) - 1), 1)) |>
+  arrange(desc(Pct_off)) |>
+  write_excel_csv("output/all_players_predictions.csv")
+
 p_cook <- ggplot(diag_df |> mutate(id = row_number()), aes(id, Cooks_D)) +
   geom_segment(aes(xend = id, yend = 0), color = "grey50") +
   geom_hline(yintercept = cook_cut, linetype = "dashed", color = "red") +
@@ -404,6 +446,12 @@ test <- test |>
          Error_AAV   = AAV - Pred_AAV)
 
 rmse_log  <- sqrt(mean(test$Error_log^2))
+
+# ADDED (ELC): the same model without ELC, tested on the same players
+no_elc_train <- lm(formula(no_elc_model), data = train)
+err_no_elc   <- test$log_AAV - predict(no_elc_train, newdata = test)
+rmse_no_elc  <- sqrt(mean(err_no_elc^2))
+r2_no_elc    <- 1 - sum(err_no_elc^2) / sum((test$log_AAV - mean(test$log_AAV))^2)
 r2_test   <- 1 - sum(test$Error_log^2) / sum((test$log_AAV - mean(test$log_AAV))^2)
 mae_dollar <- median(abs(test$Error_AAV))
 
@@ -423,10 +471,19 @@ cat(sprintf("Test RMSE of %.3f log units = predictions typically off by a factor
             rmse_log, exp(rmse_log), 100 * (exp(rmse_log) - 1)))
 write_csv(validation, "output/validation_results.csv")
 
+# ADDED (ELC): test-set comparison, with vs. without ELC
+cat(sprintf("Without ELC (same test players): Test R2 = %.3f, RMSE = %.3f\n",
+            r2_no_elc, rmse_no_elc))
+write_csv(tibble(Model = c("Without ELC", "With ELC"),
+                 Test_R2 = c(r2_no_elc, r2_test),
+                 Test_RMSE_log = c(rmse_no_elc, rmse_log)),
+          "output/elc_validation_comparison.csv")
+
 # Every test-set player with predicted vs. actual salary (the dots on the
 # predicted-vs-actual plot), sorted from most overpaid to most underpaid
 test |>
-  transmute(Player.name, Team, Pos, Age, GP, PPG_rate = round(PPG_rate, 2),
+  transmute(Player.name, Team, Pos, Age, ELC, GP,   # ELC ADDED
+            PPG_rate = round(PPG_rate, 2),
             ATOI.min = round(ATOI.min, 1), Length,
             Actual_AAV = AAV, Predicted_AAV = round(Pred_AAV),
             Difference = round(AAV - Pred_AAV),
@@ -436,7 +493,7 @@ test |>
 
 # Biggest misses on the test set
 misses <- test |>
-  select(Player.name, Team, Pos, Age, PPG_rate, ATOI.min, AAV, Pred_AAV, Error_log)
+  select(Player.name, Team, Pos, Age, ELC, PPG_rate, ATOI.min, AAV, Pred_AAV, Error_log)
 
 underpaid <- misses |> arrange(Error_log) |> slice_head(n = 5) |>
   mutate(Type = "Paid less than predicted (underpaid)")
@@ -450,7 +507,7 @@ cat("\n----- Largest over- and under-predicted salaries (test set) -----\n")
 print(biggest_misses |>
         mutate(AAV = dollar(AAV), Pred_AAV = dollar(round(Pred_AAV, -3)),
                across(where(is.numeric), \(x) round(x, 2))) |>
-        select(Type, Player.name, Team, Pos, Age, PPG_rate, AAV, Pred_AAV, Pct_off),
+        select(Type, Player.name, Team, Pos, Age, ELC, PPG_rate, AAV, Pred_AAV, Pct_off),
       width = Inf)
 write_csv(biggest_misses, "output/biggest_misses_test_set.csv")
 
@@ -479,7 +536,6 @@ ggsave("figures/validation_pred_vs_actual.png", p_pred,
        width = 8, height = 6, dpi = 300, bg = "white")
 
 message("\nTables saved to output/, plots saved to figures/")
-
 
 
 

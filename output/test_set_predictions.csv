@@ -1,211 +1,211 @@
-﻿"Player.name","Team","Pos","Age","GP","PPG_rate","ATOI.min","Length","Actual_AAV","Predicted_AAV","Difference","Pct_off"
-"Christian Dvorak","Montreal Canadiens","C",28,82,0.4,15.2,1,5400000,1806918,3593082,198.9
-"Auston Matthews","Toronto Maple Leafs","C",27,67,1.16,20.5,4,13250000,4782218,8467782,177.1
-"Zachary Bolduc","St. Louis Blues","C",21,72,0.5,12.8,3,4012500,1472984,2539516,172.4
-"Jordan Greenway","Buffalo Sabres","LW",27,34,0.24,15.1,2,4000000,1504174,2495826,165.9
-"Mathew Dumba","Dallas Stars","D",30,63,0.16,15.3,2,3750000,1496167,2253833,150.6
-"Trevor Zegras","Anaheim Ducks","C",23,57,0.56,17,3,5750000,2313051,3436949,148.6
-"Klim Kostin","San Jose Sharks","C",25,35,0.2,10.7,2,2000000,850335,1149665,135.2
-"T.J. Brodie","Chicago Blackhawks","D",34,54,0.19,15.6,2,3750000,1694128,2055872,121.4
-"Andrei Kuzmenko","Calgary Flames","LW",28,66,0.56,15.6,1,4300000,2016980,2283020,113.2
-"Philip Broberg","St. Louis Blues","D",23,68,0.43,20.5,2,4580917,2166060,2414857,111.5
-"J.J. Moser","Tampa Bay Lightning","D",24,54,0.26,18.9,2,3375000,1644856,1730144,105.2
-"Alexandre Texier","St. Louis Blues","C",25,31,0.35,12.5,2,2100000,1084394,1015606,93.7
-"Filip Chytil","New York Rangers","C",25,56,0.46,15,4,4437500,2297729,2139771,93.1
-"David Perron","Ottawa Senators","LW",36,43,0.37,14,2,4000000,2148548,1851452,86.2
-"Sam Lafferty","Buffalo Sabres","C",29,60,0.12,9.9,2,2000000,1077096,922904,85.7
-"Andrew Copp","Detroit Red Wings","C",30,56,0.41,14.7,5,5625000,3129472,2495528,79.7
-"Jordan Eberle","Seattle Kraken","RW",34,42,0.62,16.3,2,4750000,2733257,2016743,73.8
-"Ryan Graves","Pittsburgh Penguins","D",29,61,0.07,15,6,4500000,2691225,1808775,67.2
-"Jeff Skinner","Edmonton Oilers","LW",32,72,0.4,13,1,3000000,1795196,1204804,67.1
-"Alexander Wennberg","San Jose Sharks","C",30,77,0.45,18.9,2,5000000,3015419,1984581,65.8
-"Nico Sturm","San Jose Sharks","C",29,62,0.23,10.4,2,2000000,1215262,784738,64.6
-"Simon Holmström","New York Islanders","RW",23,75,0.6,16.9,2,3625000,2203328,1421672,64.5
-"Dakota Joshua","Vancouver Canucks","C",28,57,0.25,13,4,3250000,1996956,1253044,62.7
-"Tyler Toffoli","San Jose Sharks","C",32,78,0.69,16.9,4,6000000,3720889,2279111,61.3
-"Juuso Välimäki","Utah","D",26,43,0.12,16.6,2,2000000,1240459,759541,61.2
-"Morgan Barron","Winnipeg Jets","C",26,74,0.2,10.4,2,1850000,1184302,665698,56.2
-"Steven Stamkos","Nashville Predators","C",34,82,0.65,18,4,8000000,5121720,2878280,56.2
-"Anže Kopitar","Los Angeles Kings","C",37,81,0.83,19,2,7000000,4505778,2494222,55.4
-"Kyle Burroughs","Los Angeles Kings","D",29,33,0.09,7.8,3,1100000,710218,389782,54.9
-"Mathieu Joseph","St. Louis Blues","RW",27,60,0.23,11.9,4,2950000,1916163,1033837,54
-"Nikolaj Ehlers","Winnipeg Jets","LW",28,69,0.91,15.8,6,8500000,5598876,2901124,51.8
-"Victor Hedman","Tampa Bay Lightning","D",34,79,0.84,23.1,4,8000000,5295462,2704538,51.1
-"Mason Lohrei","Boston Bruins","D",24,77,0.43,19.5,2,3200000,2126903,1073097,50.5
-"Ryan Lomberg","Calgary Flames","LW",30,80,0.16,8.7,2,2000000,1329160,670840,50.5
-"Dougie Hamilton","New Jersey Devils","D",31,64,0.62,19.9,7,9000000,5983664,3016336,50.4
-"Artem Zub","Ottawa Senators","D",29,56,0.23,20.6,4,4600000,3113081,1486919,47.8
-"André Burakovsky","Seattle Kraken","LW",29,79,0.47,14.4,5,5500000,3736908,1763092,47.2
-"Fabian Zetterlund","San Jose Sharks","LW",25,84,0.49,16.3,3,4275000,2919571,1355429,46.4
-"Ondřej Palát","New Jersey Devils","LW",33,77,0.36,13.8,5,6000000,4110837,1889163,46
-"Teuvo Teräväinen","Chicago Blackhawks","RW",30,82,0.71,17.1,3,5400000,3747796,1652204,44.1
-"Dylan Cozens","Buffalo Sabres","C",23,82,0.57,17.1,7,7100000,4961231,2138769,43.1
-"Nicolas Deslauriers","Philadelphia Flyers","LW",33,31,0.1,7.6,4,1750000,1223519,526481,43
-"Dawson Mercer","New Jersey Devils","C",23,82,0.44,17.9,3,4000000,2814600,1185400,42.1
-"Hendrix Lapierre","Washington Capitals","C",22,27,0.3,9.8,1,850000,607911,242089,39.8
-"Anton Lundell","Florida Panthers","C",23,79,0.57,16.7,6,5000000,3614673,1385327,38.3
-"Kaiden Guhle","Montreal Canadiens","D",23,55,0.33,21.2,6,5550000,4028583,1521417,37.8
-"Jacob Trouba","Anaheim Ducks","D",30,77,0.18,20.5,7,8000000,5833914,2166086,37.1
-"Mikael Backlund","Calgary Flames","C",35,76,0.42,18.7,2,4500000,3315525,1184475,35.7
-"Conor Timmins","Toronto Maple Leafs","D",26,68,0.22,16.9,2,2200000,1622096,577904,35.6
-"Mason McTavish","Anaheim Ducks","C",22,76,0.68,16.9,3,3425000,2546437,878563,34.5
-"Nick Foligno","Chicago Blackhawks","LW",37,78,0.45,15.9,2,4500000,3403809,1096191,32.2
-"Yegor Chinakhov","Columbus Blue Jackets","RW",23,30,0.5,15.7,2,2100000,1604202,495798,30.9
-"Alexey Toropchenko","St. Louis Blues","RW",25,80,0.22,12.5,1,1700000,1303688,396312,30.4
-"Garnet Hathaway","Philadelphia Flyers","RW",33,67,0.31,11.9,2,2400000,1854085,545915,29.4
-"Juuso Pärssinen","Colorado Avalanche","C",23,48,0.33,10.5,2,1250000,979225,270775,27.7
-"Kevin Rooney","Calgary Flames","C",31,70,0.14,9.4,1,1300000,1029879,270121,26.2
-"Max Domi","Toronto Maple Leafs","LW",29,74,0.45,14.2,4,3750000,2987876,762124,25.5
-"Adam Henrique","Edmonton Oilers","C",34,81,0.33,14.7,2,3000000,2404331,595669,24.8
-"William Borgen","New York Rangers","D",28,84,0.18,17.1,5,4100000,3309476,790524,23.9
-"Mark Kastelic","Boston Bruins","C",25,61,0.23,10.7,3,1566667,1266733,299934,23.7
-"Barrett Hayton","Utah","C",24,82,0.56,16.1,2,2650000,2150184,499816,23.2
-"Jayden Struble","Montreal Canadiens","D",23,56,0.23,14.9,2,1412500,1158529,253971,21.9
-"Olli Määttä","Utah","D",30,77,0.23,19.6,3,3500000,2878729,621271,21.6
-"Nick Jensen","Ottawa Senators","D",34,71,0.3,20.2,3,4050000,3359524,690476,20.6
-"Martin Fehérváry","Washington Capitals","D",25,81,0.31,19,7,6000000,4989144,1010856,20.3
-"Rodrigo Abols","Philadelphia Flyers","C",29,22,0.23,9.2,1,800000,665011,134989,20.3
-"Jeremy Lauzon","Nashville Predators","D",27,28,0.04,18,4,2000000,1668630,331370,19.9
-"Brett Pesce","New Jersey Devils","D",30,72,0.24,21.3,6,5500000,4590452,909548,19.8
-"Dante Fabbro","Columbus Blue Jackets","D",26,68,0.38,20.9,4,4125000,3458550,666450,19.3
-"Gustav Nyquist","Nashville Predators","RW",35,79,0.35,16.8,1,3250000,2733353,516647,18.9
-"Adam Larsson","Seattle Kraken","D",32,82,0.34,21.2,4,5250000,4453973,796027,17.9
-"Evgeni Malkin","Pittsburgh Penguins","C",38,68,0.74,17.8,4,6100000,5210478,889522,17.1
-"Darnell Nurse","Edmonton Oilers","D",29,76,0.43,22.4,8,9250000,7972013,1277987,16
-"Tomáš Tatar","New Jersey Devils","LW",34,74,0.23,11.1,1,1800000,1558919,241081,15.5
-"Adam Edstrom","New York Rangers","C",24,51,0.18,9.3,2,975000,847939,127061,15
-"Esa Lindell","Dallas Stars","D",30,80,0.32,22.2,5,5250000,4587254,662746,14.4
-"Ridly Greig","Ottawa Senators","C",22,78,0.44,17.1,4,3250000,2850008,399992,14
-"Ryan Reaves","Toronto Maple Leafs","RW",38,35,0.06,7.8,3,1350000,1205679,144321,12
-"Nick Bjugstad","Utah","C",32,66,0.29,12.3,2,1750000,1580222,169778,10.7
-"Jacob Middleton","Minnesota Wild","D",29,67,0.31,21.9,4,4350000,3936061,413939,10.5
-"Marc Gatcomb","New York Islanders","RW",25,39,0.23,9.8,1,900000,817153,82847,10.1
-"Shayne Gostisbehere","Carolina Hurricanes","D",31,70,0.64,18.5,3,3200000,2905246,294754,10.1
-"Miles Wood","Colorado Avalanche","LW",29,37,0.22,11.3,6,2500000,2317188,182812,7.9
-"Urho Vaakanainen","New York Rangers","D",26,51,0.31,16.4,2,1550000,1438861,111139,7.7
-"Ian Cole","Utah","D",35,82,0.21,20.3,1,2800000,2620123,179877,6.9
-"Drew Doughty","Los Angeles Kings","D",35,30,0.57,24.1,8,11000000,10311031,688969,6.7
-"Philipp Kurashev","Chicago Blackhawks","C",25,51,0.27,13.7,1,1200000,1124326,75674,6.7
-"Ivan Provorov","Columbus Blue Jackets","D",28,82,0.4,23.4,7,8500000,8023227,476773,5.9
-"Quinn Hughes","Vancouver Canucks","D",25,68,1.12,25.7,6,7850000,7463366,386634,5.2
-"Declan Chisholm","Minnesota Wild","D",25,66,0.18,17,2,1600000,1525300,74700,4.9
-"Johnathan Kovacevic","New Jersey Devils","D",27,81,0.21,19.8,5,4000000,3828276,171724,4.5
-"Mitch Marner","Toronto Maple Leafs","RW",27,81,1.26,21.3,8,12000000,11555258,444742,3.8
-"Mikko Rantanen","Colorado Avalanche","RW",28,82,1.07,21.3,8,12000000,11588037,411963,3.6
-"Seth Jarvis","Carolina Hurricanes","C",22,73,0.92,19.4,8,7420087,7178107,241980,3.4
-"Ryan Donato","Chicago Blackhawks","C",28,80,0.78,16.3,4,4000000,3878390,121610,3.1
-"Keaton Middleton","Colorado Avalanche","D",26,41,0.05,11.5,2,775000,753393,21607,2.9
-"Troy Terry","Anaheim Ducks","C",27,77,0.71,18.9,7,7000000,6864692,135308,2
-"Nikolas Matinpalo","Ottawa Senators","D",26,41,0.1,12.6,2,875000,859454,15546,1.8
-"Ryker Evans","Seattle Kraken","D",23,73,0.34,19.5,2,2050000,2018688,31312,1.6
-"David Pastrňák","Boston Bruins","RW",28,82,1.29,20.2,8,11250000,11091983,158017,1.4
-"Devin Shore","Minnesota Wild","C",30,55,0.09,8.7,1,775000,784911,-9911,-1.3
-"Jonathan Marchessault","Nashville Predators","C",34,78,0.72,18,5,5500000,5572172,-72172,-1.3
-"Jamie Drysdale","Philadelphia Flyers","D",22,70,0.29,19.9,3,2300000,2355077,-55077,-2.3
-"Brandon Duhaime","Washington Capitals","RW",27,82,0.26,13.3,2,1850000,1897451,-47451,-2.5
-"Matt Duchene","Dallas Stars","C",34,82,1,17.1,4,4500000,4629268,-129268,-2.8
-"Owen Tippett","Philadelphia Flyers","RW",25,77,0.56,16,8,6200000,6402181,-202181,-3.2
-"Andreas Englund","Nashville Predators","D",29,35,0.09,13.3,1,775000,807099,-32099,-4
-"Brayden Point","Tampa Bay Lightning","C",28,77,1.06,19.5,8,9500000,10069832,-569832,-5.7
-"Taylor Hall","Chicago Blackhawks","LW",33,77,0.55,15.2,3,3166667,3377917,-211250,-6.3
-"Jordan Martinook","Carolina Hurricanes","LW",32,79,0.46,15.3,3,3050000,3286203,-236203,-7.2
-"Tyler Tucker","St. Louis Blues","D",24,38,0.18,14.6,2,925000,1000029,-75029,-7.5
-"Connor Brown","Edmonton Oilers","RW",31,82,0.37,14,4,3000000,3254203,-254203,-7.8
-"Barclay Goodrow","San Jose Sharks","RW",31,77,0.1,13.8,6,3641667,3974227,-332560,-8.4
-"Shakir Mukhamadullin","San Jose Sharks","D",23,30,0.3,18.1,1,1000000,1096817,-96817,-8.8
-"Jesper Boqvist","Florida Panthers","C",26,78,0.29,13.2,2,1500000,1650036,-150036,-9.1
-"Samuel Girard","Colorado Avalanche","D",26,73,0.33,20.9,7,5000000,5502697,-502697,-9.1
-"Conor Garland","Vancouver Canucks","RW",28,81,0.62,18.6,5,4950000,5448702,-498702,-9.2
-"Jack Eichel","Vegas Golden Knights","C",28,77,1.22,20.5,8,10000000,11054584,-1054584,-9.5
-"Noah Hanifin","Vegas Golden Knights","D",28,80,0.49,21.6,8,7350000,8120834,-770834,-9.5
-"Seth Jones","Chicago Blackhawks","D",30,63,0.57,24.6,8,9500000,10526400,-1026400,-9.8
-"Cam Atkinson","Tampa Bay Lightning","RW",35,39,0.23,9,1,900000,998797,-98797,-9.9
-"Mario Ferraro","San Jose Sharks","D",26,78,0.22,21.4,4,3250000,3614119,-364119,-10.1
-"Tomáš Hertl","Vegas Golden Knights","C",31,73,0.84,17.1,8,8137500,9053878,-916378,-10.1
-"Logan Stanley","Winnipeg Jets","D",26,63,0.22,15.6,2,1250000,1394114,-144114,-10.3
-"Chris Kreider","New York Rangers","LW",33,68,0.44,16.8,7,6500000,7259152,-759152,-10.5
-"Jean-Gabriel Pageau","New York Islanders","C",32,79,0.53,17,6,5000000,5593522,-593522,-10.6
-"Brayden Pachal","Calgary Flames","D",25,76,0.16,14.2,2,1187500,1329992,-142492,-10.7
-"Connor McDavid","Edmonton Oilers","C",28,67,1.49,22,8,12500000,13992868,-1492868,-10.7
-"Jake Evans","Montreal Canadiens","C",28,82,0.44,15.6,4,2850000,3199359,-349359,-10.9
-"Teddy Blueger","Vancouver Canucks","C",30,82,0.32,14.3,2,1800000,2019719,-219719,-10.9
-"Chris Tanev","Toronto Maple Leafs","D",35,75,0.24,19.8,6,4500000,5054582,-554582,-11
-"Victor Mancini","Vancouver Canucks","D",22,31,0.26,15.3,2,870000,983876,-113876,-11.6
-"Jaccob Slavin","Carolina Hurricanes","D",30,80,0.34,21.6,8,6395955,7274179,-878224,-12.1
-"Brandon Montour","Seattle Kraken","D",30,81,0.51,23,7,7142857,8265092,-1122235,-13.6
-"Dylan Larkin","Detroit Red Wings","C",28,82,0.85,20.1,8,8700000,10095864,-1395864,-13.8
-"Adam Pelech","New York Islanders","D",30,60,0.35,21.1,8,5750000,6677367,-927367,-13.9
-"Pierre-Olivier Joseph","Pittsburgh Penguins","D",25,47,0.06,15.3,1,775000,902082,-127082,-14.1
-"Scott Laughton","Philadelphia Flyers","C",30,80,0.39,14.6,5,3000000,3505300,-505300,-14.4
-"Jacob Moverare","Los Angeles Kings","D",26,49,0.16,11.9,2,775000,905926,-130926,-14.5
-"Reilly Smith","New York Rangers","RW",33,79,0.51,15.4,1,2000000,2347748,-347748,-14.8
-"Tage Thompson","Buffalo Sabres","C",27,76,0.95,18.8,7,7142857,8427086,-1284229,-15.2
-"Blake Coleman","Calgary Flames","C",33,82,0.48,17.7,6,4900000,5806464,-906464,-15.6
-"Isac Lundeström","Anaheim Ducks","C",25,79,0.19,13.6,2,1300000,1539498,-239498,-15.6
-"Leon Draisaitl","Edmonton Oilers","C",29,71,1.49,21.5,8,14000000,16640255,-2640255,-15.9
-"Adam Lowry","Winnipeg Jets","LW",31,73,0.47,15.4,5,3250000,3895117,-645117,-16.6
-"Justin Faulk","St. Louis Blues","D",32,78,0.41,22.4,7,6500000,7834800,-1334800,-17
-"Filip Hronek","Vancouver Canucks","D",27,61,0.54,23.9,8,7250000,8872997,-1622997,-18.3
-"Anthony Cirelli","Tampa Bay Lightning","C",27,80,0.74,18.7,8,6250000,7674324,-1424324,-18.6
-"Anders Lee","New York Islanders","LW",34,82,0.66,17.1,7,7000000,8614515,-1614515,-18.7
-"Stefan Noesen","New Jersey Devils","RW",31,78,0.53,15.9,3,2750000,3393650,-643650,-19
-"Sam Reinhart","Florida Panthers","C",29,79,1.03,20.5,8,8625000,10688431,-2063431,-19.3
-"Louis Crevier","Chicago Blackhawks","D",23,32,0.12,17.3,2,900000,1117837,-217837,-19.5
-"Pat Maroon","Chicago Blackhawks","LW",36,68,0.28,11.5,1,1300000,1623797,-323797,-19.9
-"Jakub Lauko","Minnesota Wild","C",24,56,0.2,10.7,2,787500,1003502,-216002,-21.5
-"Ethen Frank","Washington Capitals","RW",26,24,0.29,10.8,2,775000,989858,-214858,-21.7
-"Haydn Fleury","Winnipeg Jets","D",28,39,0.18,15.9,2,950000,1232614,-282614,-22.9
-"Justin Barron","Nashville Predators","D",23,62,0.21,17.4,2,1150000,1501096,-351096,-23.4
-"Gustav Forsling","Florida Panthers","D",28,80,0.39,23,8,5750000,7529341,-1779341,-23.6
-"Scott Perunovich","St. Louis Blues","D",26,35,0.26,16,1,775000,1034054,-259054,-25.1
-"Nathan Bastian","New Jersey Devils","RW",27,59,0.17,10.9,1,775000,1050447,-275447,-26.2
-"John Tavares","Toronto Maple Leafs","C",34,75,0.99,18.2,4,4380000,5949895,-1569895,-26.4
-"Kris Letang","Pittsburgh Penguins","D",37,74,0.41,23.5,6,6100000,8307534,-2207534,-26.6
-"Matthew Nieto","Pittsburgh Penguins","LW",32,32,0.09,12.2,2,900000,1231641,-331641,-26.9
-"Conor Geekie","Tampa Bay Lightning","C",20,52,0.27,12.3,3,886667,1217287,-330620,-27.2
-"Nazem Kadri","Calgary Flames","C",34,82,0.82,19.4,7,7000000,9649398,-2649398,-27.5
-"Aaron Ekblad","Florida Panthers","D",28,56,0.59,23.5,8,6100000,8487808,-2387808,-28.1
-"Jansen Harkins","Anaheim Ducks","C",27,62,0.1,10.9,2,787500,1097871,-310371,-28.3
-"Logan O'Connor","Colorado Avalanche","RW",28,80,0.26,14.1,6,2500000,3549092,-1049092,-29.6
-"John Carlson","Washington Capitals","D",35,79,0.65,23.6,8,8000000,11462711,-3462711,-30.2
-"Colton Parayko","St. Louis Blues","D",31,64,0.56,23.8,8,6500000,9406967,-2906967,-30.9
-"Henry Thrun","San Jose Sharks","D",23,60,0.2,17.5,2,1000000,1456345,-456345,-31.3
-"Nikita Kucherov","Tampa Bay Lightning","RW",31,78,1.55,21.2,8,9500000,13955332,-4455332,-31.9
-"Oskar Back","Dallas Stars","C",24,73,0.22,11.7,2,825000,1244754,-419754,-33.7
-"Mackie Samoskevich","Florida Panthers","RW",22,72,0.43,13.3,1,775000,1174499,-399499,-34
-"Emil Andrae","Philadelphia Flyers","D",22,42,0.17,17.4,3,903333,1387756,-484423,-34.9
-"Artturi Lehkonen","Colorado Avalanche","LW",29,69,0.65,20.4,5,4500000,6947830,-2447830,-35.2
-"Brad Marchand","Boston Bruins","LW",36,71,0.72,18.3,6,5250000,8175269,-2925269,-35.8
-"Justin Dowling","New Jersey Devils","C",34,52,0.13,10.2,2,775000,1208024,-433024,-35.8
-"Martin Pospisil","Calgary Flames","C",25,81,0.31,13.8,2,1000000,1557683,-557683,-35.8
-"Colton Sissons","Nashville Predators","C",31,72,0.29,14.4,7,2857143,4542778,-1685635,-37.1
-"Trevor Lewis","Los Angeles Kings","C",38,60,0.2,10.2,1,800000,1292207,-492207,-38.1
-"Zach Hyman","Edmonton Oilers","LW",32,73,0.6,18.9,7,5500000,8978432,-3478432,-38.7
-"A.J. Greer","Florida Panthers","LW",28,81,0.21,9.6,2,850000,1389907,-539907,-38.8
-"Bobby McMann","Toronto Maple Leafs","LW",28,74,0.46,14.5,2,1350000,2221582,-871582,-39.2
-"Emil Martinsen Lilleberg","Tampa Bay Lightning","D",23,76,0.25,15.3,2,800000,1386654,-586654,-42.3
-"Frédérick Gaudreau","Minnesota Wild","C",31,82,0.45,15.7,5,2100000,3737560,-1637560,-43.8
-"Cole Smith","Nashville Predators","RW",29,71,0.17,13.6,2,1000000,1789100,-789100,-44.1
-"Ryan Nugent-Hopkins","Edmonton Oilers","C",31,78,0.63,19,8,5125000,9267148,-4142148,-44.7
-"Uvis Balinskis","Florida Panthers","D",28,76,0.24,14.8,2,850000,1535953,-685953,-44.7
-"Collin Graf","San Jose Sharks","RW",22,33,0.33,15.9,3,941667,1720865,-779198,-45.3
-"Colin Blackwell","Dallas Stars","C",31,63,0.27,11.6,2,775000,1438060,-663060,-46.1
-"Alex Turcotte","Los Angeles Kings","C",23,68,0.37,11.7,3,775000,1463684,-688684,-47.1
-"Michael Anderson","Los Angeles Kings","D",25,77,0.31,22.7,8,4125000,7829239,-3704239,-47.3
-"Will Smith","San Jose Sharks","C",19,74,0.61,15.8,3,950000,1825385,-875385,-48
-"Yanni Gourde","Seattle Kraken","C",33,57,0.54,16.1,6,2333333,4673257,-2339924,-50.1
-"Sam Carrick","New York Rangers","C",32,80,0.25,11.9,3,1000000,2011640,-1011640,-50.3
-"Logan Stankoven","Dallas Stars","C",21,78,0.49,15.1,3,814167,1644061,-829894,-50.5
-"Darren Raddysh","Tampa Bay Lightning","D",28,73,0.51,17.3,2,975000,1980190,-1005190,-50.8
-"Michael McCarron","Nashville Predators","RW",29,74,0.19,13.8,2,900000,1866256,-966256,-51.8
-"Olen Zellweger","Anaheim Ducks","D",21,62,0.32,19,3,844167,1901581,-1057414,-55.6
-"Shane Wright","Seattle Kraken","C",21,79,0.56,14.1,3,886667,2025492,-1138825,-56.2
-"Nick Blankenburg","Nashville Predators","D",26,60,0.27,19.6,2,775000,1920373,-1145373,-59.6
-"Paul Cotter","New Jersey Devils","C",25,79,0.28,13.1,3,775000,1942218,-1167218,-60.1
-"Marcus Johansson","Minnesota Wild","C",34,72,0.47,16.4,1,800000,2230096,-1430096,-64.1
-"Matvei Michkov","Philadelphia Flyers","RW",20,80,0.79,16.7,3,950000,2752795,-1802795,-65.5
-"Lane Hutson","Montreal Canadiens","D",20,82,0.8,22.7,3,950000,2815083,-1865083,-66.3
-"Simon Edvinsson","Detroit Red Wings","D",21,78,0.4,21.1,3,894167,2685188,-1791021,-66.7
-"Dmitry Kulikov","Florida Panthers","D",34,70,0.19,19.3,4,1150000,3613821,-2463821,-68.2
-"Ryan Suter","St. Louis Blues","D",40,82,0.18,19.5,1,775000,2880588,-2105588,-73.1
-"William Eklund","San Jose Sharks","LW",22,77,0.75,19.6,3,863333,3574759,-2711426,-75.8
+﻿"Player.name","Team","Pos","Age","ELC","GP","PPG_rate","ATOI.min","Length","Actual_AAV","Predicted_AAV","Difference","Pct_off"
+"Christian Dvorak","Montreal Canadiens","C",28,"No",82,0.4,15.2,1,5400000,1867776,3532224,189.1
+"Auston Matthews","Toronto Maple Leafs","C",27,"No",67,1.16,20.5,4,13250000,5265101,7984899,151.7
+"Mathew Dumba","Dallas Stars","D",30,"No",63,0.16,15.3,2,3750000,1514716,2235284,147.6
+"Jordan Greenway","Buffalo Sabres","LW",27,"No",34,0.24,15.1,2,4000000,1618402,2381598,147.2
+"T.J. Brodie","Chicago Blackhawks","D",34,"No",54,0.19,15.6,2,3750000,1605292,2144708,133.6
+"Zachary Bolduc","St. Louis Blues","C",21,"No",72,0.5,12.8,3,4012500,1734836,2277664,131.3
+"Trevor Zegras","Anaheim Ducks","C",23,"No",57,0.56,17,3,5750000,2616296,3133704,119.8
+"Andrei Kuzmenko","Calgary Flames","LW",28,"No",66,0.56,15.6,1,4300000,2039772,2260228,110.8
+"Klim Kostin","San Jose Sharks","C",25,"No",35,0.2,10.7,2,2000000,958259,1041741,108.7
+"David Perron","Ottawa Senators","LW",36,"No",43,0.37,14,2,4000000,1991730,2008270,100.8
+"Philip Broberg","St. Louis Blues","D",23,"No",68,0.43,20.5,2,4580917,2422403,2158514,89.1
+"Jordan Eberle","Seattle Kraken","RW",34,"No",42,0.62,16.3,2,4750000,2516083,2233917,88.8
+"Anže Kopitar","Los Angeles Kings","C",37,"No",81,0.83,19,2,7000000,3725820,3274180,87.9
+"J.J. Moser","Tampa Bay Lightning","D",24,"No",54,0.26,18.9,2,3375000,1839102,1535898,83.5
+"Sam Lafferty","Buffalo Sabres","C",29,"No",60,0.12,9.9,2,2000000,1129791,870209,77
+"Andrew Copp","Detroit Red Wings","C",30,"No",56,0.41,14.7,5,5625000,3201502,2423498,75.7
+"Alexander Wennberg","San Jose Sharks","C",30,"No",77,0.45,18.9,2,5000000,2960832,2039168,68.9
+"Alexandre Texier","St. Louis Blues","C",25,"No",31,0.35,12.5,2,2100000,1255704,844296,67.2
+"Filip Chytil","New York Rangers","C",25,"No",56,0.46,15,4,4437500,2669513,1767987,66.2
+"Jeff Skinner","Edmonton Oilers","LW",32,"No",72,0.4,13,1,3000000,1806700,1193300,66
+"Steven Stamkos","Nashville Predators","C",34,"No",82,0.65,18,4,8000000,4819512,3180488,66
+"Ryan Graves","Pittsburgh Penguins","D",29,"No",61,0.07,15,6,4500000,2765095,1734905,62.7
+"Victor Hedman","Tampa Bay Lightning","D",34,"No",79,0.84,23.1,4,8000000,4956368,3043632,61.4
+"Dakota Joshua","Vancouver Canucks","C",28,"No",57,0.25,13,4,3250000,2016023,1233977,61.2
+"Nico Sturm","San Jose Sharks","C",29,"No",62,0.23,10.4,2,2000000,1248009,751991,60.3
+"Nick Foligno","Chicago Blackhawks","LW",37,"No",78,0.45,15.9,2,4500000,2828595,1671405,59.1
+"Ondřej Palát","New Jersey Devils","LW",33,"No",77,0.36,13.8,5,6000000,3773785,2226215,59
+"Teuvo Teräväinen","Chicago Blackhawks","RW",30,"No",82,0.71,17.1,3,5400000,3498089,1901911,54.4
+"Ryan Lomberg","Calgary Flames","LW",30,"No",80,0.16,8.7,2,2000000,1299357,700643,53.9
+"Tyler Toffoli","San Jose Sharks","C",32,"No",78,0.69,16.9,4,6000000,3907000,2093000,53.6
+"Simon Holmström","New York Islanders","RW",23,"No",75,0.6,16.9,2,3625000,2396704,1228296,51.2
+"Nikolaj Ehlers","Winnipeg Jets","LW",28,"No",69,0.91,15.8,6,8500000,5675032,2824968,49.8
+"Mathieu Joseph","St. Louis Blues","RW",27,"No",60,0.23,11.9,4,2950000,1986386,963614,48.5
+"Dougie Hamilton","New Jersey Devils","D",31,"No",64,0.62,19.9,7,9000000,6086668,2913332,47.9
+"Garnet Hathaway","Philadelphia Flyers","RW",33,"No",67,0.31,11.9,2,2400000,1636861,763139,46.6
+"André Burakovsky","Seattle Kraken","LW",29,"No",79,0.47,14.4,5,5500000,3765883,1734117,46
+"Kyle Burroughs","Los Angeles Kings","D",29,"No",33,0.09,7.8,3,1100000,760304,339696,44.7
+"Artem Zub","Ottawa Senators","D",29,"No",56,0.23,20.6,4,4600000,3194380,1405620,44
+"Morgan Barron","Winnipeg Jets","C",26,"No",74,0.2,10.4,2,1850000,1284947,565053,44
+"Juuso Välimäki","Utah","D",26,"No",43,0.12,16.6,2,2000000,1401433,598567,42.7
+"Nicolas Deslauriers","Philadelphia Flyers","LW",33,"No",31,0.1,7.6,4,1750000,1229639,520361,42.3
+"Jacob Trouba","Anaheim Ducks","D",30,"No",77,0.18,20.5,7,8000000,5764824,2235176,38.8
+"Mason Lohrei","Boston Bruins","D",24,"No",77,0.43,19.5,2,3200000,2309353,890647,38.6
+"Mikael Backlund","Calgary Flames","C",35,"No",76,0.42,18.7,2,4500000,3258659,1241341,38.1
+"Fabian Zetterlund","San Jose Sharks","LW",25,"No",84,0.49,16.3,3,4275000,3152509,1122491,35.6
+"Evgeni Malkin","Pittsburgh Penguins","C",38,"No",68,0.74,17.8,4,6100000,4503453,1596547,35.5
+"Adam Henrique","Edmonton Oilers","C",34,"No",81,0.33,14.7,2,3000000,2268225,731775,32.3
+"Gustav Nyquist","Nashville Predators","RW",35,"No",79,0.35,16.8,1,3250000,2474877,775123,31.3
+"Nick Jensen","Ottawa Senators","D",34,"No",71,0.3,20.2,3,4050000,3116220,933780,30
+"Dylan Cozens","Buffalo Sabres","C",23,"No",82,0.57,17.1,7,7100000,5479997,1620003,29.6
+"Alexey Toropchenko","St. Louis Blues","RW",25,"No",80,0.22,12.5,1,1700000,1330317,369683,27.8
+"Kevin Rooney","Calgary Flames","C",31,"No",70,0.14,9.4,1,1300000,1019427,280573,27.5
+"Conor Timmins","Toronto Maple Leafs","D",26,"No",68,0.22,16.9,2,2200000,1743933,456067,26.2
+"Max Domi","Toronto Maple Leafs","LW",29,"No",74,0.45,14.2,4,3750000,2997008,752992,25.1
+"Adam Larsson","Seattle Kraken","D",32,"No",82,0.34,21.2,4,5250000,4202357,1047643,24.9
+"Ryan Reaves","Toronto Maple Leafs","RW",38,"No",35,0.06,7.8,3,1350000,1084733,265267,24.5
+"Kaiden Guhle","Montreal Canadiens","D",23,"No",55,0.33,21.2,6,5550000,4472010,1077990,24.1
+"Dawson Mercer","New Jersey Devils","C",23,"No",82,0.44,17.9,3,4000000,3227605,772395,23.9
+"Tomáš Tatar","New Jersey Devils","LW",34,"No",74,0.23,11.1,1,1800000,1453700,346300,23.8
+"William Borgen","New York Rangers","D",28,"No",84,0.18,17.1,5,4100000,3313497,786503,23.7
+"Olli Määttä","Utah","D",30,"No",77,0.23,19.6,3,3500000,2871803,628197,21.9
+"Anton Lundell","Florida Panthers","C",23,"No",79,0.57,16.7,6,5000000,4128555,871445,21.1
+"Ian Cole","Utah","D",35,"No",82,0.21,20.3,1,2800000,2319425,480575,20.7
+"Martin Fehérváry","Washington Capitals","D",25,"No",81,0.31,19,7,6000000,5097703,902297,17.7
+"Drew Doughty","Los Angeles Kings","D",35,"No",30,0.57,24.1,8,11000000,9418456,1581544,16.8
+"Mark Kastelic","Boston Bruins","C",25,"No",61,0.23,10.7,3,1566667,1349185,217482,16.1
+"Mason McTavish","Anaheim Ducks","C",22,"No",76,0.68,16.9,3,3425000,2956421,468579,15.8
+"Hendrix Lapierre","Washington Capitals","C",22,"No",27,0.3,9.8,1,850000,737815,112185,15.2
+"Yegor Chinakhov","Columbus Blue Jackets","RW",23,"No",30,0.5,15.7,2,2100000,1830753,269247,14.7
+"Brett Pesce","New Jersey Devils","D",30,"No",72,0.24,21.3,6,5500000,4803908,696092,14.5
+"Conor Geekie","Tampa Bay Lightning","C",20,"Yes",52,0.27,12.3,3,886667,775906,110761,14.3
+"Shayne Gostisbehere","Carolina Hurricanes","D",31,"No",70,0.64,18.5,3,3200000,2804085,395915,14.1
+"Juuso Pärssinen","Colorado Avalanche","C",23,"No",48,0.33,10.5,2,1250000,1098836,151164,13.8
+"Esa Lindell","Dallas Stars","D",30,"No",80,0.32,22.2,5,5250000,4621206,628794,13.6
+"Dante Fabbro","Columbus Blue Jackets","D",26,"No",68,0.38,20.9,4,4125000,3642546,482454,13.2
+"Darnell Nurse","Edmonton Oilers","D",29,"No",76,0.43,22.4,8,9250000,8215574,1034426,12.6
+"Jayden Struble","Montreal Canadiens","D",23,"No",56,0.23,14.9,2,1412500,1283222,129278,10.1
+"Nick Bjugstad","Utah","C",32,"No",66,0.29,12.3,2,1750000,1591473,158527,10
+"Barrett Hayton","Utah","C",24,"No",82,0.56,16.1,2,2650000,2422009,227991,9.4
+"Jacob Middleton","Minnesota Wild","D",29,"No",67,0.31,21.9,4,4350000,3978670,371330,9.3
+"Mitch Marner","Toronto Maple Leafs","RW",27,"No",81,1.26,21.3,8,12000000,10986556,1013444,9.2
+"Jeremy Lauzon","Nashville Predators","D",27,"No",28,0.04,18,4,2000000,1837707,162293,8.8
+"Rodrigo Abols","Philadelphia Flyers","C",29,"No",22,0.23,9.2,1,800000,735636,64364,8.7
+"Matt Duchene","Dallas Stars","C",34,"No",82,1,17.1,4,4500000,4175822,324178,7.8
+"Ivan Provorov","Columbus Blue Jackets","D",28,"No",82,0.4,23.4,7,8500000,8087821,412179,5.1
+"Mikko Rantanen","Colorado Avalanche","RW",28,"No",82,1.07,21.3,8,12000000,11524115,475885,4.1
+"Jonathan Marchessault","Nashville Predators","C",34,"No",78,0.72,18,5,5500000,5350411,149589,2.8
+"Emil Andrae","Philadelphia Flyers","D",22,"Yes",42,0.17,17.4,3,903333,880303,23030,2.6
+"Johnathan Kovacevic","New Jersey Devils","D",27,"No",81,0.21,19.8,5,4000000,3900322,99678,2.6
+"Ridly Greig","Ottawa Senators","C",22,"No",78,0.44,17.1,4,3250000,3183928,66072,2.1
+"Marc Gatcomb","New York Islanders","RW",25,"No",39,0.23,9.8,1,900000,883751,16249,1.8
+"Ryan Donato","Chicago Blackhawks","C",28,"No",80,0.78,16.3,4,4000000,3942421,57579,1.5
+"Adam Edstrom","New York Rangers","C",24,"No",51,0.18,9.3,2,975000,962980,12020,1.2
+"Miles Wood","Colorado Avalanche","LW",29,"No",37,0.22,11.3,6,2500000,2500516,-516,-0
+"Urho Vaakanainen","New York Rangers","D",26,"No",51,0.31,16.4,2,1550000,1554436,-4436,-0.3
+"Brandon Duhaime","Washington Capitals","RW",27,"No",82,0.26,13.3,2,1850000,1876101,-26101,-1.4
+"Jordan Martinook","Carolina Hurricanes","LW",32,"No",79,0.46,15.3,3,3050000,3095455,-45455,-1.5
+"Quinn Hughes","Vancouver Canucks","D",25,"No",68,1.12,25.7,6,7850000,7992440,-142440,-1.8
+"Taylor Hall","Chicago Blackhawks","LW",33,"No",77,0.55,15.2,3,3166667,3225489,-58822,-1.8
+"Chris Tanev","Toronto Maple Leafs","D",35,"No",75,0.24,19.8,6,4500000,4622647,-122647,-2.7
+"David Pastrňák","Boston Bruins","RW",28,"No",82,1.29,20.2,8,11250000,11636995,-386995,-3.3
+"Barclay Goodrow","San Jose Sharks","RW",31,"No",77,0.1,13.8,6,3641667,3777216,-135549,-3.6
+"Jean-Gabriel Pageau","New York Islanders","C",32,"No",79,0.53,17,6,5000000,5196059,-196059,-3.8
+"Ryker Evans","Seattle Kraken","D",23,"No",73,0.34,19.5,2,2050000,2140101,-90101,-4.2
+"Devin Shore","Minnesota Wild","C",30,"No",55,0.09,8.7,1,775000,820462,-45462,-5.5
+"Connor McDavid","Edmonton Oilers","C",28,"No",67,1.49,22,8,12500000,13256729,-756729,-5.7
+"Declan Chisholm","Minnesota Wild","D",25,"No",66,0.18,17,2,1600000,1696733,-96733,-5.7
+"Philipp Kurashev","Chicago Blackhawks","C",25,"No",51,0.27,13.7,1,1200000,1272246,-72246,-5.7
+"Troy Terry","Anaheim Ducks","C",27,"No",77,0.71,18.9,7,7000000,7453985,-453985,-6.1
+"Connor Brown","Edmonton Oilers","RW",31,"No",82,0.37,14,4,3000000,3206124,-206124,-6.4
+"Tomáš Hertl","Vegas Golden Knights","C",31,"No",73,0.84,17.1,8,8137500,8709336,-571836,-6.6
+"Cam Atkinson","Tampa Bay Lightning","RW",35,"No",39,0.23,9,1,900000,964199,-64199,-6.7
+"Brayden Point","Tampa Bay Lightning","C",28,"No",77,1.06,19.5,8,9500000,10253480,-753480,-7.3
+"Seth Jones","Chicago Blackhawks","D",30,"No",63,0.57,24.6,8,9500000,10327615,-827615,-8
+"Chris Kreider","New York Rangers","LW",33,"No",68,0.44,16.8,7,6500000,7081101,-581101,-8.2
+"Jake Evans","Montreal Canadiens","C",28,"No",82,0.44,15.6,4,2850000,3123850,-273850,-8.8
+"Reilly Smith","New York Rangers","RW",33,"No",79,0.51,15.4,1,2000000,2192801,-192801,-8.8
+"Andreas Englund","Nashville Predators","D",29,"No",35,0.09,13.3,1,775000,855916,-80916,-9.5
+"Teddy Blueger","Vancouver Canucks","C",30,"No",82,0.32,14.3,2,1800000,1991448,-191448,-9.6
+"Keaton Middleton","Colorado Avalanche","D",26,"No",41,0.05,11.5,2,775000,859039,-84039,-9.8
+"Seth Jarvis","Carolina Hurricanes","C",22,"No",73,0.92,19.4,8,7420087,8265163,-845076,-10.2
+"Owen Tippett","Philadelphia Flyers","RW",25,"No",77,0.56,16,8,6200000,6931248,-731248,-10.6
+"Pat Maroon","Chicago Blackhawks","LW",36,"No",68,0.28,11.5,1,1300000,1455627,-155627,-10.7
+"Jack Eichel","Vegas Golden Knights","C",28,"No",77,1.22,20.5,8,10000000,11210206,-1210206,-10.8
+"Conor Garland","Vancouver Canucks","RW",28,"No",81,0.62,18.6,5,4950000,5563235,-613235,-11
+"Nikolas Matinpalo","Ottawa Senators","D",26,"No",41,0.1,12.6,2,875000,983985,-108985,-11.1
+"Collin Graf","San Jose Sharks","RW",22,"Yes",33,0.33,15.9,3,941667,1062737,-121070,-11.4
+"Jesper Boqvist","Florida Panthers","C",26,"No",78,0.29,13.2,2,1500000,1696682,-196682,-11.6
+"Mario Ferraro","San Jose Sharks","D",26,"No",78,0.22,21.4,4,3250000,3702923,-452923,-12.2
+"Noah Hanifin","Vegas Golden Knights","D",28,"No",80,0.49,21.6,8,7350000,8389051,-1039051,-12.4
+"Scott Laughton","Philadelphia Flyers","C",30,"No",80,0.39,14.6,5,3000000,3422824,-422824,-12.4
+"Blake Coleman","Calgary Flames","C",33,"No",82,0.48,17.7,6,4900000,5607265,-707265,-12.6
+"Leon Draisaitl","Edmonton Oilers","C",29,"No",71,1.49,21.5,8,14000000,16013550,-2013550,-12.6
+"Adam Lowry","Winnipeg Jets","LW",31,"No",73,0.47,15.4,5,3250000,3721602,-471602,-12.7
+"Justin Faulk","St. Louis Blues","D",32,"No",78,0.41,22.4,7,6500000,7470211,-970211,-13
+"Jamie Drysdale","Philadelphia Flyers","D",22,"No",70,0.29,19.9,3,2300000,2672181,-372181,-13.9
+"Jaccob Slavin","Carolina Hurricanes","D",30,"No",80,0.34,21.6,8,6395955,7437641,-1041686,-14
+"Samuel Girard","Colorado Avalanche","D",26,"No",73,0.33,20.9,7,5000000,5826023,-826023,-14.2
+"Brayden Pachal","Calgary Flames","D",25,"No",76,0.16,14.2,2,1187500,1391918,-204418,-14.7
+"Anders Lee","New York Islanders","LW",34,"No",82,0.66,17.1,7,7000000,8223635,-1223635,-14.9
+"Logan Stanley","Winnipeg Jets","D",26,"No",63,0.22,15.6,2,1250000,1472555,-222555,-15.1
+"Stefan Noesen","New Jersey Devils","RW",31,"No",78,0.53,15.9,3,2750000,3246088,-496088,-15.3
+"Adam Pelech","New York Islanders","D",30,"No",60,0.35,21.1,8,5750000,6805258,-1055258,-15.5
+"Brandon Montour","Seattle Kraken","D",30,"No",81,0.51,23,7,7142857,8719905,-1577048,-18.1
+"Filip Hronek","Vancouver Canucks","D",27,"No",61,0.54,23.9,8,7250000,8899718,-1649718,-18.5
+"Dylan Larkin","Detroit Red Wings","C",28,"No",82,0.85,20.1,8,8700000,10701976,-2001976,-18.7
+"Kris Letang","Pittsburgh Penguins","D",37,"No",74,0.41,23.5,6,6100000,7504965,-1404965,-18.7
+"Tyler Tucker","St. Louis Blues","D",24,"No",38,0.18,14.6,2,925000,1137910,-212910,-18.7
+"John Tavares","Toronto Maple Leafs","C",34,"No",75,0.99,18.2,4,4380000,5423523,-1043523,-19.2
+"Sam Reinhart","Florida Panthers","C",29,"No",79,1.03,20.5,8,8625000,10683033,-2058033,-19.3
+"Will Smith","San Jose Sharks","C",19,"Yes",74,0.61,15.8,3,950000,1190548,-240548,-20.2
+"Tage Thompson","Buffalo Sabres","C",27,"No",76,0.95,18.8,7,7142857,9011743,-1868886,-20.7
+"Shakir Mukhamadullin","San Jose Sharks","D",23,"No",30,0.3,18.1,1,1000000,1279493,-279493,-21.8
+"Jacob Moverare","Los Angeles Kings","D",26,"No",49,0.16,11.9,2,775000,997979,-222979,-22.3
+"Isac Lundeström","Anaheim Ducks","C",25,"No",79,0.19,13.6,2,1300000,1676640,-376640,-22.5
+"Anthony Cirelli","Tampa Bay Lightning","C",27,"No",80,0.74,18.7,8,6250000,8163402,-1913402,-23.4
+"John Carlson","Washington Capitals","D",35,"No",79,0.65,23.6,8,8000000,10468771,-2468771,-23.6
+"Pierre-Olivier Joseph","Pittsburgh Penguins","D",25,"No",47,0.06,15.3,1,775000,1037820,-262820,-25.3
+"Victor Mancini","Vancouver Canucks","D",22,"No",31,0.26,15.3,2,870000,1167419,-297419,-25.5
+"Shane Wright","Seattle Kraken","C",21,"Yes",79,0.56,14.1,3,886667,1197612,-310945,-26
+"Logan Stankoven","Dallas Stars","C",21,"Yes",78,0.49,15.1,3,814167,1102775,-288608,-26.2
+"Nikita Kucherov","Tampa Bay Lightning","RW",31,"No",78,1.55,21.2,8,9500000,12984418,-3484418,-26.8
+"Nazem Kadri","Calgary Flames","C",34,"No",82,0.82,19.4,7,7000000,9659450,-2659450,-27.5
+"Nathan Bastian","New Jersey Devils","RW",27,"No",59,0.17,10.9,1,775000,1076791,-301791,-28
+"Haydn Fleury","Winnipeg Jets","D",28,"No",39,0.18,15.9,2,950000,1330783,-380783,-28.6
+"Aaron Ekblad","Florida Panthers","D",28,"No",56,0.59,23.5,8,6100000,8554898,-2454898,-28.7
+"Jakub Lauko","Minnesota Wild","C",24,"No",56,0.2,10.7,2,787500,1116286,-328786,-29.5
+"Brad Marchand","Boston Bruins","LW",36,"No",71,0.72,18.3,6,5250000,7472754,-2222754,-29.7
+"Colton Parayko","St. Louis Blues","D",31,"No",64,0.56,23.8,8,6500000,9241173,-2741173,-29.7
+"Ethen Frank","Washington Capitals","RW",26,"No",24,0.29,10.8,2,775000,1102782,-327782,-29.7
+"Matthew Nieto","Pittsburgh Penguins","LW",32,"No",32,0.09,12.2,2,900000,1279385,-379385,-29.7
+"Trevor Lewis","Los Angeles Kings","C",38,"No",60,0.2,10.2,1,800000,1150812,-350812,-30.5
+"Gustav Forsling","Florida Panthers","D",28,"No",80,0.39,23,8,5750000,8305795,-2555795,-30.8
+"Logan O'Connor","Colorado Avalanche","RW",28,"No",80,0.26,14.1,6,2500000,3651986,-1151986,-31.5
+"Olen Zellweger","Anaheim Ducks","D",21,"Yes",62,0.32,19,3,844167,1232862,-388695,-31.5
+"Louis Crevier","Chicago Blackhawks","D",23,"No",32,0.12,17.3,2,900000,1316264,-416264,-31.6
+"Scott Perunovich","St. Louis Blues","D",26,"No",35,0.26,16,1,775000,1140226,-365226,-32
+"Justin Barron","Nashville Predators","D",23,"No",62,0.21,17.4,2,1150000,1707348,-557348,-32.6
+"Jansen Harkins","Anaheim Ducks","C",27,"No",62,0.1,10.9,2,787500,1169479,-381979,-32.7
+"Justin Dowling","New Jersey Devils","C",34,"No",52,0.13,10.2,2,775000,1179106,-404106,-34.3
+"Colton Sissons","Nashville Predators","C",31,"No",72,0.29,14.4,7,2857143,4435650,-1578507,-35.6
+"Artturi Lehkonen","Colorado Avalanche","LW",29,"No",69,0.65,20.4,5,4500000,7044609,-2544609,-36.1
+"Martin Pospisil","Calgary Flames","C",25,"No",81,0.31,13.8,2,1000000,1596989,-596989,-37.4
+"A.J. Greer","Florida Panthers","LW",28,"No",81,0.21,9.6,2,850000,1365923,-515923,-37.8
+"Zach Hyman","Edmonton Oilers","LW",32,"No",73,0.6,18.9,7,5500000,9072909,-3572909,-39.4
+"Henry Thrun","San Jose Sharks","D",23,"No",60,0.2,17.5,2,1000000,1656732,-656732,-39.6
+"Oskar Back","Dallas Stars","C",24,"No",73,0.22,11.7,2,825000,1379622,-554622,-40.2
+"Lane Hutson","Montreal Canadiens","D",20,"Yes",82,0.8,22.7,3,950000,1627274,-677274,-41.6
+"Bobby McMann","Toronto Maple Leafs","LW",28,"No",74,0.46,14.5,2,1350000,2330102,-980102,-42.1
+"Mackie Samoskevich","Florida Panthers","RW",22,"No",72,0.43,13.3,1,775000,1340840,-565840,-42.2
+"Cole Smith","Nashville Predators","RW",29,"No",71,0.17,13.6,2,1000000,1752358,-752358,-42.9
+"Simon Edvinsson","Detroit Red Wings","D",21,"Yes",78,0.4,21.1,3,894167,1578110,-683943,-43.3
+"Frédérick Gaudreau","Minnesota Wild","C",31,"No",82,0.45,15.7,5,2100000,3719711,-1619711,-43.5
+"Matvei Michkov","Philadelphia Flyers","RW",20,"Yes",80,0.79,16.7,3,950000,1710242,-760242,-44.5
+"Ryan Nugent-Hopkins","Edmonton Oilers","C",31,"No",78,0.63,19,8,5125000,9268567,-4143567,-44.7
+"Colin Blackwell","Dallas Stars","C",31,"No",63,0.27,11.6,2,775000,1430321,-655321,-45.8
+"Emil Martinsen Lilleberg","Tampa Bay Lightning","D",23,"No",76,0.25,15.3,2,800000,1479820,-679820,-45.9
+"Yanni Gourde","Seattle Kraken","C",33,"No",57,0.54,16.1,6,2333333,4314864,-1981531,-45.9
+"Uvis Balinskis","Florida Panthers","D",28,"No",76,0.24,14.8,2,850000,1590217,-740217,-46.5
+"Sam Carrick","New York Rangers","C",32,"No",80,0.25,11.9,3,1000000,1912606,-912606,-47.7
+"Michael Anderson","Los Angeles Kings","D",25,"No",77,0.31,22.7,8,4125000,8123091,-3998091,-49.2
+"Michael McCarron","Nashville Predators","RW",29,"No",74,0.19,13.8,2,900000,1837232,-937232,-51
+"Darren Raddysh","Tampa Bay Lightning","D",28,"No",73,0.51,17.3,2,975000,2024912,-1049912,-51.8
+"Alex Turcotte","Los Angeles Kings","C",23,"No",68,0.37,11.7,3,775000,1661390,-886390,-53.4
+"William Eklund","San Jose Sharks","LW",22,"Yes",77,0.75,19.6,3,863333,2088204,-1224871,-58.7
+"Paul Cotter","New Jersey Devils","C",25,"No",79,0.28,13.1,3,775000,1997492,-1222492,-61.2
+"Marcus Johansson","Minnesota Wild","C",34,"No",72,0.47,16.4,1,800000,2126966,-1326966,-62.4
+"Nick Blankenburg","Nashville Predators","D",26,"No",60,0.27,19.6,2,775000,2101681,-1326681,-63.1
+"Dmitry Kulikov","Florida Panthers","D",34,"No",70,0.19,19.3,4,1150000,3313718,-2163718,-65.3
+"Ryan Suter","St. Louis Blues","D",40,"No",82,0.18,19.5,1,775000,2403199,-1628199,-67.8
