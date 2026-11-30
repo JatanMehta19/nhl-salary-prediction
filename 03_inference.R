@@ -228,7 +228,7 @@ write_csv(award_test, "output/ttest_award.csv")
 
 p_award <- ggplot(df, aes(Award, AAV, fill = Award)) +
   geom_boxplot(alpha = 0.7, outlier.shape = NA) +
-  geom_jitter(width = 0.15, alpha = 0.25, size = 0.8) +
+  geom_jitter(position = position_jitter(width = 0.15, seed = 420), alpha = 0.25, size = 0.8) +
   scale_y_log10(labels = label_dollar(scale = 1e-6, suffix = "M", accuracy = 1),
                 breaks = c(1e6, 2e6, 5e6, 10e6)) +
   scale_fill_manual(values = c(No = "grey70", Yes = "#0072B2"), guide = "none") +
