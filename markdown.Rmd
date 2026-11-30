@@ -1,12 +1,211 @@
 ---
-title: "Markdown"
-author: "Jatan, Gavin, Fahim"
-date: "2026-11-24"
-output: pdf_document
+title: "Predicting NHL Skater Salaries from Player Performance"
+author: "Jatan Mehta, Gavin Young, Fahim Islam"
+output:
+  pdf_document:
+    toc: true
+    number_sections: true
+geometry: margin=0.85in
+fontsize: 10pt
 ---
 
 ```{r setup, include=FALSE}
-knitr::opts_chunk$set(echo = TRUE)
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE,
+                      fig.align = "center", out.width = "85%")
+library(readr)
+library(dplyr)
+library(knitr)
+read_output <- function(name) read_csv(file.path("output", name), show_col_types = FALSE)
+show_table <- function(x, digits = 3) {
+  # Keep very small p-values visible instead of rounding them to zero.
+  x <- x |> mutate(across(matches("^p_value$|^p_adj$"),
+                          function(p) format.pval(p, digits = 3, eps = 0.0001)))
+  kable(x, digits = digits, row.names = FALSE)
+}
+fmt_p <- function(p) format.pval(p, digits = 3, eps = 0.0001)
+fmt_money <- function(x) paste0("$", format(round(x), big.mark = ",", scientific = FALSE, trim = TRUE))
 ```
 
-# Clean the data
+# Introduction
+
+The research question is: Which performance statistics and characteristics best predict an NHL skater's annual contract value during the 2024-25 season? The four hypotheses proposed are: (H1) scoring is the strongest predictor followed by ice time; (H2) centers earn more than wingers after controlling for production; (H3) the salary return on points per game is smaller for defensemen; and (H4) physical-play statistics do not significantly increase salary after accounting for other predictors.
+
+# Data description and cleaning
+
+```{r data}
+df <- read_csv("data/clean_stats.csv", show_col_types = FALSE)
+dim(df)
+summary(df$AAV)
+```
+
+The secondary dataset was obtained from Nate Nadeau's NHL 2024-25 Stats/Contracts Kaggle dataset. Goalies were removed, traded skaters were combined by player name and age, and only players with at least 20 games were retained. Team/conference spelling and generic forward positions were corrected. The analysis uses `r nrow(df)` players and 17 original predictors, including position, conference, recognition, age, games played, scoring, shooting, ice time, physical play, takeaways, giveaways and contract length. AAV is a contract-value measure, not actual season cash earnings. The natural log of AAV is the response. Estimated entry-level contract status (ELC) is retained only for descriptive analysis because its construction partly uses AAV.
+
+```{r corrections}
+fixes <- read_csv("data/contract_verification.csv", show_col_types = FALSE)
+show_table(fixes |> select(Player.name, Original_AAV, Verified_AAV, Verified_Length))
+```
+
+These three season-specific corrections and the original same-name Pettersson correction are spot-checks, not a comprehensive contract audit. The source URLs are stored in the repository.
+
+# Descriptive statistics
+
+```{r descriptive}
+show_table(read_output("summary_continuous.csv") |> select(Variable, n, Mean, Median, SD), 2)
+show_table(read_output("summary_categorical.csv"))
+show_table(read_output("salary_by_position.csv") |> select(Pos, n, Mean_AAV, Median_AAV, SD_AAV), 0)
+show_table(read_output("summary_elc.csv") |> select(ELC, Count, Percentage, Mean_AAV), 2)
+```
+
+```{r distribution, echo=FALSE, out.width="49%"}
+include_graphics(c("figures/hist_salary_raw.png", "figures/hist_salary_log.png"))
+```
+
+Raw AAV is right-skewed; the log transformation compresses the upper tail and makes multiplicative salary differences easier to interpret. Position distributions and the unadjusted relationship with PPG are shown below.
+
+```{r descriptive-figures, echo=FALSE}
+include_graphics(c("figures/box_logsalary_position.png", "figures/scatter_ppg_salary.png"))
+```
+
+# Statistical inference
+
+```{r inference}
+tests <- read_output("summary_tests.csv")
+show_table(tests |> select(Test, Statistic, p_value, CI_lower, CI_upper))
+show_table(read_output("tukey_position.csv") |> select(Comparison, Diff, Lower, Upper, p_adj))
+show_table(read_output("ci_position.csv") |> select(Pos, n, Mean_log, Lower, Upper))
+show_table(read_output("ci_position.csv") |> select(Pos, Typical_salary, Salary_lower, Salary_upper), 0)
+award <- read_output("ttest_award.csv")
+show_table(award |> select(t, df, p_value, Ratio, Ratio_lower, Ratio_upper))
+```
+
+At the 5% significance level, the position ANOVA gives p = `r fmt_p(tests$p_value[1])`; we `r if (tests$p_value[1]<.05) "reject" else "fail to reject"` equality of mean log AAV. The Tukey comparisons assess individual pairs. Back-transformation of mean log AAV and its confidence limits gives geometric mean AAV, not arithmetic mean AAV. The award group has an estimated geometric mean AAV ratio of `r round(award$Ratio,2)` relative to the no-award group, with p = `r fmt_p(award$p_value)`. This is an unadjusted comparison.
+
+```{r inference-plots, echo=FALSE}
+include_graphics(c("figures/qq_anova_residuals.png", "figures/ci_salary_position.png", "figures/box_salary_award.png"))
+```
+
+Levene's test has p = `r fmt_p(tests$p_value[4])`. Welch ANOVA and Kruskal-Wallis provide supplementary comparisons when equal variance or normality is questionable. Q-Q plots help assess residual normality; nonsignificant assumption tests do not establish that assumptions hold exactly.
+
+# Correlation and multiple regression
+
+```{r correlations}
+cors <- read_output("correlations_log_salary.csv")
+show_table(cors |> select(Variable, r, CI_lower, CI_upper, p_value))
+```
+
+```{r heatmap, echo=FALSE}
+include_graphics("figures/heatmap_correlations.png")
+```
+
+Pearson correlations describe unadjusted linear associations. The largest absolute correlation with log AAV is for `r cors$Variable[1]` (r = `r round(cors$r[1],3)`). The predictor heatmap reveals overlap among scoring and usage variables. We fit the original 17-predictor model and then apply stepwise AIC and remove redundant terms until the VIF-equivalent measure is at most 10, retaining position, PPG and ice time. Full-data models are used for exploratory interpretation, not held-out performance assessment.
+
+```{r regression}
+models <- read_output("model_comparison.csv")
+show_table(models |> select(Model, n_predictors, R2, Adj_R2, AIC))
+full <- read_output("coefficients_full_model.csv")
+reduced <- read_output("coefficients_reduced_model.csv")
+show_table(full |> select(Term, Estimate, SE, p_value))
+show_table(reduced |> select(Term, Estimate, CI_lower, CI_upper, p_value))
+```
+
+The reduced model adjusted R-squared is `r round(models$Adj_R2[2],3)`. In a log-linear model, a change of delta units in a predictor corresponds to a conditional geometric-scale salary difference of 100 times (exp(beta times delta) minus 1) percent. This does not imply a causal effect.
+
+# Evaluation of hypotheses
+
+```{r hypotheses}
+std <- read_output("h1_standardized_coefficients.csv")
+h2 <- read_output("h2_position_effects.csv")
+h3 <- read_output("h3_defense_vs_forwards.csv")
+h4 <- read_output("h4_physical_play.csv")
+ft <- read_output("regression_hypothesis_tests.csv")
+show_table(std)
+show_table(h2 |> select(Comparison, Pct_diff, Pct_lower, Pct_upper, p_value))
+show_table(read_output("h3_ppg_slopes_by_position.csv"))
+show_table(h3)
+show_table(h4)
+show_table(ft)
+```
+
+**H1:** The strongest absolute standardized continuous coefficient belongs to `r std$Term[1]`, followed by `r std$Term[2]`. The proposed ordering is `r if (identical(std$Term[1:2],c("PPG_rate","ATOI.min")) && all(std$Std_beta[1:2]>0) && all(std$p_value[1:2]<.05)) "supported by the reduced model" else "not fully supported by the reduced model"`. The estimated salary difference per 0.1 additional PPG is `r round(100*expm1(.1*reduced$Estimate[reduced$Term=="PPG_rate"]),2)` percent, holding the other predictors fixed.
+
+**H2:** Relative to centers, the estimated left-wing and right-wing percentage differences are `r round(h2$Pct_diff[h2$Comparison=="LW vs. C"],2)` and `r round(h2$Pct_diff[h2$Comparison=="RW vs. C"],2)` percent, respectively. The proposed direction for both winger comparisons is `r if (all(h2$Pct_diff[h2$Comparison %in% c("LW vs. C","RW vs. C")]<0 & h2$p_value[h2$Comparison %in% c("LW vs. C","RW vs. C")]<.05)) "supported" else "not fully supported"` using the two individual 5% tests.
+
+**H3:** The omnibus interaction p-value is `r fmt_p(ft$p_value[2])`. The focused defense-versus-forwards contrast has estimate `r round(h3$Estimate,3)` and p = `r fmt_p(h3$p_value)`. The proposed smaller slope for defensemen is `r if (h3$Estimate<0 && h3$p_value<.05) "supported" else "not established"` by this two-sided comparison.
+
+**H4:** The joint physical-play test gives p = `r fmt_p(ft$p_value[4])`. The result is `r if (ft$p_value[4]>=.05) "consistent with limited additional explanatory value" else "evidence that the physical-play variables contribute jointly"`. A nonsignificant result is not proof of zero effects. Individual estimates and intervals distinguish positive and negative associations.
+
+```{r standardized-plot, echo=FALSE}
+include_graphics("figures/h1_standardized_coefs.png")
+```
+
+```{r ice-time}
+show_table(read_output("ice_time_model_fit.csv"))
+show_table(read_output("ice_time_comparison.csv"))
+```
+
+The ice-time comparison holds the remaining model terms fixed. Changes in PPG and position coefficients indicate how much their associations overlap with usage. All post-selection tests are exploratory; ordinary p-values and intervals do not account for the selection process.
+
+# Model diagnostics
+
+```{r diagnostics}
+show_table(read_output("vif_full_model.csv"))
+vr <- read_output("vif_reduced_model.csv")
+show_table(vr)
+show_table(read_output("top_cooks_distance.csv") |> select(Player.name, Pos, AAV, Cooks_D))
+```
+
+The largest reduced-model VIF-equivalent value is `r round(max(vr$VIF_equiv),2)`. Values above 5 may still indicate moderate overlap. Cook's distance is used to identify influential cases; it does not justify deleting valid players automatically. Residual-versus-fitted and Q-Q plots assess linearity, variance and residual distribution. In particular, inspect curvature, changing spread and departures in the tails before relying on the usual regression inference.
+
+```{r diagnostic-plots, echo=FALSE}
+include_graphics(c("figures/regression_resid_vs_fitted.png", "figures/regression_qq.png", "figures/regression_cooks_distance.png"))
+```
+
+# Held-out model validation
+
+```{r validation}
+v <- read_output("validation_results.csv")
+show_table(data.frame(Metric=names(v), Value=unlist(v, use.names=FALSE)))
+show_table(read_output("training_predictors.csv"))
+show_table(read_output("vif_training_model.csv"))
+show_table(read_output("biggest_misses_test_set.csv") |> select(Player.name, Type, AAV, Pred_AAV, Error_log), 2)
+```
+
+The fixed 70/30 split has `r v$Train_n` training and `r v$Test_n` test players. All predictive variable selection and VIF reduction use training data only. Test log RMSE is `r round(v$Test_RMSE_log,3)`, and dollar RMSE is `r fmt_money(v$Test_RMSE_dollars)`. Dollar predictions use a training-residual smearing factor to estimate the conditional mean on the dollar scale; the test R-squared is computed in log units. The ten largest misses are ranked by signed log residual and are model-relative discrepancies, not definitive judgments about a player's value.
+
+```{r validation-plot, echo=FALSE}
+include_graphics("figures/validation_pred_vs_actual.png")
+```
+
+# Classification
+
+```{r classification}
+cl <- read_output("classification_results.csv")
+show_table(read_output("classification_odds_ratios.csv"))
+show_table(read_output("classification_ppg_odds.csv"))
+show_table(read_output("confusion_matrix.csv"))
+show_table(read_output("classification_baseline.csv"))
+show_table(cl)
+```
+
+Logistic regression predicts whether AAV exceeds the predefined $3 million threshold; players earning exactly $3 million are classified as No. The primary model uses the regression-selected training predictors, and the second model toggles contract length. Both use the same held-out players and a 0.5 probability threshold. Main-model accuracy is `r round(100*cl$Accuracy[1],1)` percent and AUC is `r round(cl$AUC[1],3)`. Odds ratios greater than one indicate higher conditional odds, not a proportional increase in probability.
+
+```{r roc, echo=FALSE}
+include_graphics("figures/roc_classification.png")
+```
+
+# Discussion and limitations
+
+```{r final-plot, echo=FALSE}
+include_graphics("figures/final_salary_visualization.png")
+```
+
+The analysis is observational and cannot establish causal effects. Contracts may reflect earlier seasons, and the source does not comprehensively document contract timing. The targeted spot-check does not resolve every potential mismatch. Ice time and contract length may reflect existing salary or team decisions. Contract length is useful for contemporaneous prediction but is not a pure performance variable. ELC is estimated using salary and was excluded from prediction to avoid leakage. Correlated predictors and exploratory model selection affect coefficient stability. The sample excludes goaltenders and skaters with fewer than 20 games; the held-out results assess players within the same season, not future seasons.
+
+# Conclusion
+
+The analysis combines performance and player/contract characteristics to explain differences in NHL skater AAV. The largest standardized continuous association in the reduced model is `r std$Term[1]`. The estimated held-out log R-squared is `r round(v$Test_R2,3)` and classification AUC is `r round(cl$AUC[1],3)`. The results provide evidence about salary associations rather than a causal explanation of contract decisions. The hypothesis-specific conclusions above distinguish observed evidence from the original expectations.
+
+# Sources
+
+- Nate Nadeau, NHL 2024-25 Stats/Contracts, Kaggle: <https://www.kaggle.com/datasets/natenadeau/nhl-2024-25-statscontacts>
+- PuckPedia, historical contract records: <https://puckpedia.com/signing/3103>, <https://puckpedia.com/signing/5523>, <https://puckpedia.com/player/mikko-rantanen/contracts>, <https://puckpedia.com/signing/8079>.

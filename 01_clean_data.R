@@ -94,28 +94,24 @@ if (n_missing_aav > 0) {
 
 
 # -----------------------------------------------------------------------------
-# Step 5: Contract timing (GROUP DECISION)
-#   Some AAVs are contracts signed after 2024-25 (e.g. Draisaitl's $14M
-#   extension started in 2025-26). Set USE_2024_25_CAP_HITS to TRUE to swap
-#   in the 2024-25 cap hit for the players listed below.
-#   Verify every value against a contract database before using it.
-# -----------------------------------------------------------------------------
-USE_2024_25_CAP_HITS <- FALSE
+# Step 5: Apply sourced corrections to the AAV and contract length.
+# This is a targeted spot-check, not a complete contract audit.
+# Use the AAV listed for the 2024-25 season, before salary retention.
+season_fixes <- read_csv("data/contract_verification.csv", show_col_types = FALSE)
+stopifnot(!anyDuplicated(season_fixes[c("Player.name", "Age")]),
+          all(season_fixes$Verified_AAV > 0),
+          all(season_fixes$Verified_Length > 0),
+          all(nzchar(season_fixes$Source_URL)),
+          nrow(anti_join(season_fixes, df, by = c("Player.name", "Age"))) == 0)
 
-cap_hit_2024_25 <- tribble(
-  ~Player.name,      ~Age, ~AAV_2425,
-  "Leon Draisaitl",  29,   8500000,   # confirmed
-  "Mitch Marner",    27,   10903000,  # verify
-  "Mikko Rantanen",  28,   9250000    # verify
-)
-
-if (USE_2024_25_CAP_HITS) {
-  df <- df |>
-    left_join(cap_hit_2024_25, by = c("Player.name", "Age")) |>
-    mutate(AAV = coalesce(AAV_2425, AAV)) |>
-    select(-AAV_2425)
-}
-
+df <- df |>
+  left_join(season_fixes |> select(Player.name, Age, Verified_AAV,
+                                 Verified_Length, Verified_Value),
+            by = c("Player.name", "Age")) |>
+  mutate(AAV = coalesce(Verified_AAV, AAV),
+         Length = coalesce(Verified_Length, Length),
+         Value = coalesce(Verified_Value, Value)) |>
+  select(-Verified_AAV, -Verified_Length, -Verified_Value)
 
 # -----------------------------------------------------------------------------
 # Step 6: Merge traded players (one row per player)
@@ -227,6 +223,7 @@ df <- df |>
                         levels = c("No", "Yes")),  # any votes / All-Star
     Pos        = factor(Pos, levels = c("C", "LW", "RW", "D")),
     Conference = factor(Conference),
+    # Exploratory only: ELC partly uses AAV, so exclude it from prediction.
     # ADDED (ELC): entry-level contract flag. The data has no contract-type
     # column, so this rule approximates it: age 24 or under, AAV $1M or less,
     # and a contract of 3 years or shorter. ELC pay is capped by league rules.
@@ -319,7 +316,14 @@ model_vars <- c("log_AAV", "Conference", "Award", "ELC", "Age", "GP", "PPG_rate"
                 "G", "A", "+/-", "PIM", "SOG", "ATOI.min", "BLK", "HIT",
                 "TAKE", "GIVE", "Length")
 na_counts <- colSums(is.na(analysis[model_vars]))
-stopifnot(all(na_counts == 0))
+stopifnot(all(na_counts == 0), nrow(analysis) >= 300,
+          !anyNA(analysis), all(analysis$GP >= 20),
+          all(analysis$AAV > 0), all(analysis$Length > 0),
+          all(analysis$Pos %in% c("C", "LW", "RW", "D")),
+          !anyDuplicated(analysis[c("Player.name", "Age")]),
+          all(abs(log(analysis$AAV) - analysis$log_AAV) < 1e-8),
+          all(abs((analysis$G + analysis$A) / analysis$GP -
+                  analysis$PPG_rate) < 1e-8))
 
 message("Final dataset: ", nrow(analysis), " rows x ", ncol(analysis), " columns")
 print(table(analysis$Pos, useNA = "ifany"))

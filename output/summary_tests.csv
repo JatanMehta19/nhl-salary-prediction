@@ -1,6 +1,6 @@
-Test,Statistic,p_value
-One-way ANOVA (position),F = 0.56,0.638
-Welch ANOVA (position),F = 0.58,0.628
-Kruskal-Wallis (position),chi-sq = 1.83,0.608
-Levene's test (equal variances),F = 1.20,0.311
-Welch t-test (award),t = 8.69,< 0.001
+Test,Statistic,p_value,CI_lower,CI_upper,CI_parameter
+One-way ANOVA,0.6022754903728795,0.6136784931764429,NA,NA,See separate position tables where applicable
+Welch ANOVA,0.6205633866597047,0.6021874681401334,NA,NA,See separate position tables where applicable
+Kruskal-Wallis,1.8719875253671117,0.599396300267333,NA,NA,See separate position tables where applicable
+Levene's test,1.1596313647901981,0.3243199808596421,NA,NA,See separate position tables where applicable
+Welch t-test (award Yes - No),8.697544707374716,3.068406317059728e-14,0.5931473731082093,0.9430693757121098,Difference in mean log AAV: Yes - No

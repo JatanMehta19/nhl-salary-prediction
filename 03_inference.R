@@ -246,17 +246,16 @@ ggsave("figures/box_salary_award.png", p_award,
 # Summary table of all tests (for the report)
 # =============================================================================
 summary_tests <- tibble(
-  Test      = c("One-way ANOVA (position)", "Welch ANOVA (position)",
-                "Kruskal-Wallis (position)", "Levene's test (equal variances)",
-                "Welch t-test (award)"),
-  Statistic = c(sprintf("F = %.2f", F_stat),
-                sprintf("F = %.2f", welch$statistic),
-                sprintf("chi-sq = %.2f", kw$statistic),
-                sprintf("F = %.2f", levene[[1]]$`F value`[1]),
-                sprintf("t = %.2f", abs(tt$statistic))),
-  p_value   = c(p_anova, welch$p.value, kw$p.value, p_levene, tt$p.value)
-) |>
-  mutate(p_value = fmt_p(p_value))
+  Test = c("One-way ANOVA", "Welch ANOVA", "Kruskal-Wallis",
+           "Levene's test", "Welch t-test (award Yes - No)"),
+  Statistic = c(F_stat, unname(welch$statistic), unname(kw$statistic),
+                levene[[1]]$`F value`[1], abs(unname(tt$statistic))),
+  p_value = c(p_anova, welch$p.value, kw$p.value, p_levene, tt$p.value),
+  CI_lower = c(rep(NA_real_, 4), ci_log[1]),
+  CI_upper = c(rep(NA_real_, 4), ci_log[2]),
+  CI_parameter = c(rep("See separate position tables where applicable", 4),
+                   "Difference in mean log AAV: Yes - No")
+)
 
 cat("\n===== Summary of tests =====\n")
 print(summary_tests)
