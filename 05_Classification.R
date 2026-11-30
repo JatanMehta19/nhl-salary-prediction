@@ -1,4 +1,3 @@
-
 # =============================================================================
 # MTH 420 Final Project: Predicting NHL Skater Salaries
 # 05_classification.R: logistic regression classification
