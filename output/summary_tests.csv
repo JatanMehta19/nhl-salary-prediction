@@ -1,6 +1,6 @@
-Test,Statistic,p_value
-One-way ANOVA (position),F = 0.56,0.638
-Welch ANOVA (position),F = 0.58,0.628
-Kruskal-Wallis (position),chi-sq = 1.83,0.608
-Levene's test (equal variances),F = 1.20,0.311
-Welch t-test (award),t = 8.69,< 0.001
+Test,Stat_type,Statistic,p_value,p_display,CI_lower,CI_upper
+One-way ANOVA (position),F,0.56,0.6383257710995494,0.638,NA,NA
+Welch ANOVA (position),F,0.58,0.6276400103532489,0.628,NA,NA
+Kruskal-Wallis (position),chi-sq,1.83,0.6082640122319591,0.608,NA,NA
+Levene's test (equal variances),F,1.2,0.3106867010220293,0.311,NA,NA
+Welch t-test (award Yes - No),t,8.69,3.1971274894117385e-14,< 0.001,0.596,0.947

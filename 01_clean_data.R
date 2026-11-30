@@ -95,26 +95,12 @@ if (n_missing_aav > 0) {
 
 # -----------------------------------------------------------------------------
 # Step 5: Contract timing (GROUP DECISION)
-#   Some AAVs are contracts signed after 2024-25 (e.g. Draisaitl's $14M
-#   extension started in 2025-26). Set USE_2024_25_CAP_HITS to TRUE to swap
-#   in the 2024-25 cap hit for the players listed below.
-#   Verify every value against a contract database before using it.
+#   AAV is each player's MOST RECENT contract, for every player. Some of those
+#   were signed after 2024-25 (e.g. Draisaitl's $14M extension started in
+#   2025-26; his 2024-25 cap hit was $8.5M). We keep the newest deal for
+#   everyone so one consistent rule applies, rather than correcting only a
+#   few stars. Discussed as a limitation in the report.
 # -----------------------------------------------------------------------------
-USE_2024_25_CAP_HITS <- FALSE
-
-cap_hit_2024_25 <- tribble(
-  ~Player.name,      ~Age, ~AAV_2425,
-  "Leon Draisaitl",  29,   8500000,   # confirmed
-  "Mitch Marner",    27,   10903000,  # verify
-  "Mikko Rantanen",  28,   9250000    # verify
-)
-
-if (USE_2024_25_CAP_HITS) {
-  df <- df |>
-    left_join(cap_hit_2024_25, by = c("Player.name", "Age")) |>
-    mutate(AAV = coalesce(AAV_2425, AAV)) |>
-    select(-AAV_2425)
-}
 
 
 # -----------------------------------------------------------------------------
@@ -319,7 +305,14 @@ model_vars <- c("log_AAV", "Conference", "Award", "ELC", "Age", "GP", "PPG_rate"
                 "G", "A", "+/-", "PIM", "SOG", "ATOI.min", "BLK", "HIT",
                 "TAKE", "GIVE", "Length")
 na_counts <- colSums(is.na(analysis[model_vars]))
-stopifnot(all(na_counts == 0))
+stopifnot(all(na_counts == 0), nrow(analysis) >= 300,
+          !anyNA(analysis), all(analysis$GP >= 20),
+          all(analysis$AAV > 0), all(analysis$Length > 0),
+          all(analysis$Pos %in% c("C", "LW", "RW", "D")),
+          !anyDuplicated(analysis[c("Player.name", "Age")]),
+          all(abs(log(analysis$AAV) - analysis$log_AAV) < 1e-8),
+          all(abs((analysis$G + analysis$A) / analysis$GP -
+                  analysis$PPG_rate) < 1e-8))
 
 message("Final dataset: ", nrow(analysis), " rows x ", ncol(analysis), " columns")
 print(table(analysis$Pos, useNA = "ifany"))

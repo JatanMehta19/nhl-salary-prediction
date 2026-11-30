@@ -1,7 +1,3 @@
-# Setup only run once:
-renv::install(c("ggplot2", "tidyr", "scales"))
-renv::snapshot()
-
 # =============================================================================
 # MTH 420 Final Project: Predicting NHL Skater Salaries
 # 02_descriptive.R: descriptive statistics and exploratory plots
@@ -31,7 +27,7 @@ stopifnot(nrow(df) == 698)
 dir.create("output",  showWarnings = FALSE)
 dir.create("figures", showWarnings = FALSE)
 
-# The 15 continuous predictors (plus salary) used in the analysis
+# The 14 continuous predictors (plus raw and log salary) used in the analysis
 continuous_vars <- c("AAV", "log_AAV", "Age", "GP", "PPG_rate", "G", "A",
                      "+/-", "PIM", "SOG", "ATOI.min", "BLK", "HIT", "TAKE",
                      "GIVE", "Length")
@@ -207,3 +203,12 @@ ggsave("figures/heatmap_correlations.png", p_heat, width = 9, height = 8, dpi = 
 
 message("\nTables saved to output/, plots saved to figures/")
 
+
+
+# ELC status (verified entry-level contract, from 01_clean_data.R)
+elc_summary <- df |> group_by(ELC) |>
+  summarise(Count = n(), Mean_AAV = mean(AAV), Median_AAV = median(AAV),
+            Mean_PPG = mean(PPG_rate), Mean_Age = mean(Age), .groups = "drop") |>
+  mutate(Percentage = 100 * Count / sum(Count))
+print(elc_summary)
+write_csv(elc_summary, "output/summary_elc.csv")

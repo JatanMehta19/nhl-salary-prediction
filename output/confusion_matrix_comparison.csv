@@ -1,0 +1,5 @@
+Actual,Predicted,Freq
+No,No,85
+Yes,No,12
+No,Yes,18
+Yes,Yes,95

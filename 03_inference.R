@@ -248,15 +248,15 @@ ggsave("figures/box_salary_award.png", p_award,
 summary_tests <- tibble(
   Test      = c("One-way ANOVA (position)", "Welch ANOVA (position)",
                 "Kruskal-Wallis (position)", "Levene's test (equal variances)",
-                "Welch t-test (award)"),
-  Statistic = c(sprintf("F = %.2f", F_stat),
-                sprintf("F = %.2f", welch$statistic),
-                sprintf("chi-sq = %.2f", kw$statistic),
-                sprintf("F = %.2f", levene[[1]]$`F value`[1]),
-                sprintf("t = %.2f", abs(tt$statistic))),
-  p_value   = c(p_anova, welch$p.value, kw$p.value, p_levene, tt$p.value)
-) |>
-  mutate(p_value = fmt_p(p_value))
+                "Welch t-test (award Yes - No)"),
+  Stat_type = c("F", "F", "chi-sq", "F", "t"),
+  Statistic = round(c(F_stat, unname(welch$statistic), unname(kw$statistic),
+                      levene[[1]]$`F value`[1], abs(unname(tt$statistic))), 2),
+  p_value   = c(p_anova, welch$p.value, kw$p.value, p_levene, tt$p.value),
+  p_display = fmt_p(p_value),
+  CI_lower  = c(rep(NA_real_, 4), round(ci_log[1], 3)),   # award test only:
+  CI_upper  = c(rep(NA_real_, 4), round(ci_log[2], 3))    # difference in mean log AAV
+)
 
 cat("\n===== Summary of tests =====\n")
 print(summary_tests)

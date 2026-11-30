@@ -3,8 +3,8 @@
 # 04_regression.R: correlation, multiple linear regression, and validation
 #
 #   1. Pearson correlations with log salary
-#   2. Full model (all 17 predictors) + multicollinearity check (VIF)
-#   3. Reduced model by stepwise AIC
+#   2. Full model (17 predictors + ELC) + multicollinearity check (VIF)
+#   3. Reduced model by stepwise AIC + VIF reduction
 #   4. Hypothesis tests
 #        H1: points per game is the strongest predictor (standardized coefs)
 #        H2: centers earn more than wingers after controlling for production
@@ -15,7 +15,7 @@
 #   7. Validation: 70/30 train-test split (same seed as 05_classification.R)
 #
 # Models in parts 1-6 are fit on all 698 players (for inference).
-# Part 7 refits the final model on the training set only and tests it on
+# Part 7 selects and fits the final model on training data only and tests it on
 # players it has never seen.
 #
 # Input:  data/clean_stats.csv
@@ -87,7 +87,7 @@ write_csv(cor_tab, "output/correlations_log_salary.csv")
 # =============================================================================
 # 2. Full model: log salary on all predictors (17 from the proposal + ELC)
 # =============================================================================
-# CHANGED (ELC): ELC added as a predictor (18 predictors now)
+# ELC = verified entry-level contract (01_clean_data.R, 39 rule flags corrected).
 full_formula <- log_AAV ~ Pos + Conference + Award + ELC + Age + GP + PPG_rate +
   G + A + PlusMinus + PIM + SOG + ATOI.min + BLK + HIT + TAKE + GIVE + Length
 
@@ -125,14 +125,126 @@ write_csv(vif_full, "output/vif_full_model.csv")
 
 
 # =============================================================================
-# 3. Reduced model by stepwise selection (AIC, both directions)
-#   Position and points per game are kept in every candidate model, because
-#   the hypotheses are about them. ELC is also kept (ADDED), since it controls
-#   for rookie-scale contracts that league rules cap.
+# 3. Reduced model: stepwise AIC and VIF reduction
+# Keep the three variables central to the research hypotheses.
+# The same procedure is applied separately to the training data.
 # =============================================================================
-reduced_model <- step(full_model,
-                      scope = list(lower = ~ Pos + PPG_rate + ELC, upper = full_formula),
-                      direction = "both", trace = 0)
+select_model <- function(model_data) {
+  
+  # Ensure the dataset is a valid data frame.
+  model_data <- as.data.frame(model_data)
+  
+  stopifnot(
+    is.data.frame(model_data),
+    nrow(model_data) > 0
+  )
+  
+  # Make the formula use the local function environment.
+  selection_formula <- full_formula
+  environment(selection_formula) <- environment()
+  
+  # Fit the initial full model.
+  initial_model <- lm(
+    selection_formula,
+    data = model_data
+  )
+  
+  # Perform stepwise AIC selection.
+  selected <- step(
+    initial_model,
+    scope = list(
+      lower = ~ Pos + PPG_rate + ATOI.min + ELC,
+      upper = selection_formula
+    ),
+    direction = "both",
+    trace = 0
+  )
+  
+  # Retain predictors central to the research hypotheses.
+  protected <- c("Pos", "PPG_rate", "ATOI.min", "ELC")
+  
+  removed <- character()
+  
+  # Address excessive multicollinearity.
+  repeat {
+    
+    v <- vif_table(selected)
+    
+    if (max(v$VIF_equiv) <= 10) {
+      break
+    }
+    
+    candidates <- setdiff(v$Term, protected)
+    
+    if (!length(candidates)) {
+      stop("High VIF remains in protected predictors.")
+    }
+    
+    high <- intersect(
+      v$Term[v$VIF_equiv > 10],
+      candidates
+    )
+    
+    if (length(high)) {
+      candidates <- high
+    }
+    
+    # Evaluate alternative models.
+    alternatives <- lapply(
+      candidates,
+      function(term) {
+        
+        alternative_formula <- reformulate(
+          setdiff(
+            attr(terms(selected), "term.labels"),
+            term
+          ),
+          response = "log_AAV"
+        )
+        
+        lm(
+          alternative_formula,
+          data = model_data
+        )
+      }
+    )
+    
+    # Identify the model with the lowest maximum VIF.
+    max_vif <- vapply(
+      alternatives,
+      function(m) {
+        max(vif_table(m)$VIF_equiv)
+      },
+      numeric(1)
+    )
+    
+    best <- which.min(max_vif)
+    
+    removed <- c(
+      removed,
+      candidates[best]
+    )
+    
+    selected <- alternatives[[best]]
+  }
+  
+  cat(
+    "Removed for VIF:",
+    paste(removed, collapse = ", "),
+    "\n"
+  )
+  
+  # Return the final formula without retaining
+  # the temporary function environment.
+  final_formula <- formula(selected)
+  
+  environment(final_formula) <- environment(full_formula)
+  
+  return(final_formula)
+}
+
+reduced_formula <- select_model(df)
+reduced_model <- lm(reduced_formula, data = df)
 
 cat("\n===== 3. Reduced model (stepwise AIC) =====\n")
 cat("Formula:", deparse(formula(reduced_model), width.cutoff = 500), "\n")
@@ -162,8 +274,10 @@ write_csv(reduced_coefs, "output/coefficients_reduced_model.csv")
 write_csv(coef_table(full_model), "output/coefficients_full_model.csv")
 
 model_compare <- tibble(
-  Model  = c("Full", "Reduced (stepwise AIC)"),
-  n_predictors = c(length(coef(full_model)) - 1, length(coef(reduced_model)) - 1),
+  Model  = c("Full", "Reduced (stepwise AIC + VIF)"),
+  n_predictors = c(length(attr(terms(full_model), "term.labels")),
+                   length(attr(terms(reduced_model), "term.labels"))),
+  n_coefficients = c(length(coef(full_model)) - 1, length(coef(reduced_model)) - 1),
   R2     = c(summary(full_model)$r.squared, summary(reduced_model)$r.squared),
   Adj_R2 = c(summary(full_model)$adj.r.squared, summary(reduced_model)$adj.r.squared),
   AIC    = c(AIC(full_model), AIC(reduced_model)),
@@ -175,30 +289,19 @@ write_csv(model_compare, "output/model_comparison.csv")
 
 
 # -----------------------------------------------------------------------------
-# ADDED (ELC): how much does the entry-level contract flag change the model?
-#   Compare the reduced model with and without ELC.
-#   Residual checks showed young players on entry-level deals were badly
-#   over-predicted, which is why ELC was added after the proposal.
-# -----------------------------------------------------------------------------
+# ELC effect: compare the reduced model with and without the verified ELC flag.
 no_elc_model <- update(reduced_model, . ~ . - ELC)
 elc_F <- anova(no_elc_model, reduced_model)
 b_elc <- coef(reduced_model)["ELCYes"]
-ci_elc <- confint(reduced_model)["ELCYes", ]
-
-cat("\n===== ELC effect =====\n")
-cat(sprintf("Players on entry-level contracts: %d of %d\n", sum(df$ELC == "Yes"), nrow(df)))
-cat(sprintf("ELC coefficient = %.3f -> %+.1f%% salary vs. same stats on a regular deal (95%% CI %+.1f%% to %+.1f%%)\n",
-            b_elc, pct(b_elc), pct(ci_elc[1]), pct(ci_elc[2])))
-cat(sprintf("Partial F-test for ELC: F = %.2f, p %s\n", elc_F$F[2], p_str(elc_F$`Pr(>F)`[2])))
-
+cat(sprintf("\nELC: %+.1f%% salary vs. same stats on a regular deal; partial F = %.2f, p %s\n",
+            pct(b_elc), elc_F$F[2], p_str(elc_F$`Pr(>F)`[2])))
 elc_compare <- tibble(
-  Model  = c("Reduced without ELC", "Reduced with ELC"),
-  Adj_R2 = c(summary(no_elc_model)$adj.r.squared, summary(reduced_model)$adj.r.squared),
-  AIC    = c(AIC(no_elc_model), AIC(reduced_model))
-)
-print(elc_compare |> mutate(across(where(is.numeric), \(x) round(x, 3))))
+  Model = c("Reduced without ELC", "Reduced with ELC"),
+  Adj_R2 = c(summary(no_elc_model)$adj.r.squared,
+             summary(reduced_model)$adj.r.squared),
+  AIC = c(AIC(no_elc_model), AIC(reduced_model)))
+print(elc_compare)
 write_csv(elc_compare, "output/elc_comparison.csv")
-
 
 # =============================================================================
 # 4. Hypothesis tests
@@ -207,17 +310,16 @@ write_csv(elc_compare, "output/elc_comparison.csv")
 # -----------------------------------------------------------------------------
 # H1: Which predictors matter most? Standardized coefficients
 #   Continuous predictors are converted to z-scores, so each coefficient is
-#   the change in log salary for a 1-SD increase. Bigger |beta| = stronger.
+#   the change in SDs of log salary for a 1-SD increase. Bigger |beta| = stronger.
 # -----------------------------------------------------------------------------
 cont_in_reduced <- intersect(continuous_preds, attr(terms(reduced_model), "term.labels"))
 
-df_std <- df |> mutate(across(all_of(cont_in_reduced), \(x) as.numeric(scale(x))))
+df_std <- df |> mutate(across(all_of(c("log_AAV", cont_in_reduced)), \(x) as.numeric(scale(x))))
 std_model <- lm(formula(reduced_model), data = df_std)
 
 std_coefs <- coef_table(std_model) |>
   filter(Term %in% cont_in_reduced) |>
-  transmute(Term, Std_beta = Estimate, CI_lower, CI_upper, p_value,
-            Pct_per_SD = pct(Std_beta)) |>
+  transmute(Term, Std_beta = Estimate, CI_lower, CI_upper, p_value) |>
   arrange(desc(abs(Std_beta)))
 
 cat("\n===== H1. Standardized coefficients (per 1 SD, reduced model) =====\n")
@@ -229,7 +331,7 @@ p_std <- ggplot(std_coefs, aes(Std_beta, reorder(Term, abs(Std_beta)))) +
   geom_errorbarh(aes(xmin = CI_lower, xmax = CI_upper), height = 0.2) +
   geom_point(size = 2.5, color = "#0072B2") +
   labs(title = "Standardized coefficients (reduced model)",
-       subtitle = "Change in log salary per 1 SD increase, with 95% CIs",
+       subtitle = "SD change in log salary per 1 SD increase, with 95% CIs",
        x = "Standardized coefficient", y = NULL)
 ggsave("figures/h1_standardized_coefs.png", p_std,
        width = 7, height = 5, dpi = 300, bg = "white")
@@ -299,6 +401,17 @@ cat("\nPPG slope by position (log salary per 1.0 PPG; % per +0.1 PPG):\n")
 print(h3_slopes |> mutate(across(where(is.numeric), \(x) round(x, 3))))
 write_csv(h3_slopes, "output/h3_ppg_slopes_by_position.csv")
 
+# Focused defenseman-versus-pooled-forwards slope contrast.
+df_h3 <- df |> mutate(Defense = if_else(Pos == "D", 1, 0))
+h3_base <- lm(reduced_formula, data = df_h3)
+h3_defense <- update(h3_base, . ~ . + PPG_rate:Defense)
+h3_direct_test <- anova(h3_base, h3_defense)
+h3_term <- intersect(c("PPG_rate:Defense", "Defense:PPG_rate"), names(coef(h3_defense)))
+stopifnot(length(h3_term) == 1)
+h3_direct <- coef_table(h3_defense) |> filter(Term == h3_term) |>
+  select(Term, Estimate, CI_lower, CI_upper, p_value)
+write_csv(h3_direct, "output/h3_defense_vs_forwards.csv")
+
 # -----------------------------------------------------------------------------
 # H4: Physical play - do hits, blocks, and penalty minutes add anything?
 #   Tested in the FULL model (stepwise may already have dropped some of them):
@@ -318,6 +431,12 @@ cat(sprintf("Joint partial F-test (HIT, BLK, PIM together): F = %.2f, p %s\n",
             h4_F$F[2], p_str(h4_F$`Pr(>F)`[2])))
 write_csv(h4, "output/h4_physical_play.csv")
 
+hypothesis_tests <- tibble(
+  Hypothesis = c("H2: Position", "H3: Position x PPG", "H3: Defense vs forwards", "H4: Physical play"),
+  F_statistic = c(pos_F$F[2], h3_F$F[2], h3_direct_test$F[2], h4_F$F[2]),
+  p_value = c(pos_F$`Pr(>F)`[2], h3_F$`Pr(>F)`[2], h3_direct_test$`Pr(>F)`[2], h4_F$`Pr(>F)`[2]))
+write_csv(hypothesis_tests, "output/regression_hypothesis_tests.csv")
+
 
 # =============================================================================
 # 5. Ice time: does it absorb the effect of scoring?
@@ -325,13 +444,8 @@ write_csv(h4, "output/h4_physical_play.csv")
 #   time is partly a result of salary. Compare the reduced model with and
 #   without it.
 # =============================================================================
-if ("ATOI.min" %in% attr(terms(reduced_model), "term.labels")) {
-  no_toi <- update(reduced_model, . ~ . - ATOI.min)
-} else {
-  no_toi <- reduced_model
-  reduced_model_toi <- update(reduced_model, . ~ . + ATOI.min)
-}
-with_toi <- if (exists("reduced_model_toi")) reduced_model_toi else reduced_model
+with_toi <- reduced_model
+no_toi <- update(reduced_model, . ~ . - ATOI.min)
 
 toi_compare <- bind_rows(
   coef_table(with_toi) |> mutate(Model = "With ice time"),
@@ -350,6 +464,7 @@ cat("\n===== 5. Model with vs. without average ice time =====\n")
 print(toi_compare |> mutate(across(where(is.numeric), \(x) round(x, 3))), width = Inf)
 print(toi_fit |> mutate(Adj_R2 = round(Adj_R2, 3)))
 write_csv(toi_compare, "output/ice_time_comparison.csv")
+write_csv(toi_fit, "output/ice_time_model_fit.csv")
 
 
 # =============================================================================
@@ -437,33 +552,34 @@ train_index <- sample(seq_len(nrow(df)), size = floor(0.70 * nrow(df)))
 train <- df[train_index, ]
 test  <- df[-train_index, ]
 
-final_train <- lm(formula(reduced_model), data = train)
+# Select and fit independently of the test set.
+training_formula <- select_model(train)
+final_train <- lm(training_formula, data = train)
+saveRDS(final_train, "output/final_training_model.rds")
+write_csv(vif_table(final_train), "output/vif_training_model.csv")
+write_csv(tibble(Row_ID = seq_len(nrow(df)), Player.name = df$Player.name,
+                 Age = df$Age, Set = if_else(Row_ID %in% train_index, "Train", "Test")),
+          "output/train_test_split.csv")
+write_csv(tibble(Term = attr(terms(final_train), "term.labels")),
+          "output/training_predictors.csv")
 
-test <- test |>
-  mutate(Pred_log    = predict(final_train, newdata = test),
-         Pred_AAV    = exp(Pred_log),
-         Error_log   = log_AAV - Pred_log,       # + = paid more than predicted
-         Error_AAV   = AAV - Pred_AAV)
-
-rmse_log  <- sqrt(mean(test$Error_log^2))
-
-# ADDED (ELC): the same model without ELC, tested on the same players
-no_elc_train <- lm(formula(no_elc_model), data = train)
-err_no_elc   <- test$log_AAV - predict(no_elc_train, newdata = test)
-rmse_no_elc  <- sqrt(mean(err_no_elc^2))
-r2_no_elc    <- 1 - sum(err_no_elc^2) / sum((test$log_AAV - mean(test$log_AAV))^2)
-r2_test   <- 1 - sum(test$Error_log^2) / sum((test$log_AAV - mean(test$log_AAV))^2)
-mae_dollar <- median(abs(test$Error_AAV))
-
+# Estimate expected AAV using the training-only smearing factor.
+smearing_factor <- mean(exp(residuals(final_train)))
+test <- test |> mutate(Pred_log = predict(final_train, newdata = test),
+                       Pred_AAV = exp(Pred_log) * smearing_factor,
+                       Error_log = log_AAV - Pred_log,
+                       Error_AAV = AAV - Pred_AAV)
+rmse_log <- sqrt(mean(test$Error_log^2))
+r2_test <- 1 - sum(test$Error_log^2) / sum((test$log_AAV - mean(test$log_AAV))^2)
 validation <- tibble(
-  Train_n      = nrow(train),
-  Test_n       = nrow(test),
-  Train_Adj_R2 = summary(final_train)$adj.r.squared,
-  Test_R2      = r2_test,
+  Train_n = nrow(train), Test_n = nrow(test),
+  Train_Adj_R2 = summary(final_train)$adj.r.squared, Test_R2 = r2_test,
   Test_RMSE_log = rmse_log,
-  Typical_pct_error = 100 * (exp(rmse_log) - 1),
-  Median_abs_error_dollars = mae_dollar
-)
+  Test_RMSE_dollars = sqrt(mean(test$Error_AAV^2)),
+  Mean_abs_error_dollars = mean(abs(test$Error_AAV)),
+  Median_abs_error_dollars = median(abs(test$Error_AAV)),
+  Multiplicative_error_factor = exp(rmse_log),
+  Smearing_factor = smearing_factor)
 
 cat("\n===== 7. Validation (train 70% / test 30%) =====\n")
 print(validation |> mutate(across(where(is.numeric), \(x) round(x, 3))), width = Inf)
@@ -471,12 +587,15 @@ cat(sprintf("Test RMSE of %.3f log units = predictions typically off by a factor
             rmse_log, exp(rmse_log), 100 * (exp(rmse_log) - 1)))
 write_csv(validation, "output/validation_results.csv")
 
-# ADDED (ELC): test-set comparison, with vs. without ELC
+# Same procedure without ELC, tested on the same players (for comparison)
+no_elc_train <- lm(update(training_formula, . ~ . - ELC), data = train)
+err_no_elc <- test$log_AAV - predict(no_elc_train, newdata = test)
+r2_no_elc <- 1 - sum(err_no_elc^2) / sum((test$log_AAV - mean(test$log_AAV))^2)
 cat(sprintf("Without ELC (same test players): Test R2 = %.3f, RMSE = %.3f\n",
-            r2_no_elc, rmse_no_elc))
+            r2_no_elc, sqrt(mean(err_no_elc^2))))
 write_csv(tibble(Model = c("Without ELC", "With ELC"),
                  Test_R2 = c(r2_no_elc, r2_test),
-                 Test_RMSE_log = c(rmse_no_elc, rmse_log)),
+                 Test_RMSE_log = c(sqrt(mean(err_no_elc^2)), rmse_log)),
           "output/elc_validation_comparison.csv")
 
 # Every test-set player with predicted vs. actual salary (the dots on the
@@ -485,9 +604,9 @@ test |>
   transmute(Player.name, Team, Pos, Age, ELC, GP,   # ELC ADDED
             PPG_rate = round(PPG_rate, 2),
             ATOI.min = round(ATOI.min, 1), Length,
-            Actual_AAV = AAV, Predicted_AAV = round(Pred_AAV),
-            Difference = round(AAV - Pred_AAV),
-            Pct_off = round(100 * (exp(Error_log) - 1), 1)) |>
+            Actual_AAV = AAV, Predicted_AAV = Pred_AAV,
+            Pred_log, Error_log, Difference = Error_AAV,
+            Pct_off = 100 * (AAV / Pred_AAV - 1)) |>
   arrange(desc(Pct_off)) |>
   write_excel_csv("output/test_set_predictions.csv")
 
@@ -496,12 +615,12 @@ misses <- test |>
   select(Player.name, Team, Pos, Age, ELC, PPG_rate, ATOI.min, AAV, Pred_AAV, Error_log)
 
 underpaid <- misses |> arrange(Error_log) |> slice_head(n = 5) |>
-  mutate(Type = "Paid less than predicted (underpaid)")
+  mutate(Type = "Paid less than predicted")
 overpaid  <- misses |> arrange(desc(Error_log)) |> slice_head(n = 5) |>
-  mutate(Type = "Paid more than predicted (overpaid)")
+  mutate(Type = "Paid more than predicted")
 
 biggest_misses <- bind_rows(overpaid, underpaid) |>
-  mutate(Pct_off = 100 * (exp(Error_log) - 1))
+  mutate(Pct_off = 100 * (AAV / Pred_AAV - 1))
 
 cat("\n----- Largest over- and under-predicted salaries (test set) -----\n")
 print(biggest_misses |>
@@ -536,7 +655,6 @@ ggsave("figures/validation_pred_vs_actual.png", p_pred,
        width = 8, height = 6, dpi = 300, bg = "white")
 
 message("\nTables saved to output/, plots saved to figures/")
-
 
 
 
