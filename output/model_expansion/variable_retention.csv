@@ -1,0 +1,145 @@
+"Model","Term","Retained"
+"Full OLS","Pos",TRUE
+"Full OLS","Conference",TRUE
+"Full OLS","Award",TRUE
+"Full OLS","ELC",TRUE
+"Full OLS","Age",TRUE
+"Full OLS","GP",TRUE
+"Full OLS","PPG_rate",TRUE
+"Full OLS","G",TRUE
+"Full OLS","A",TRUE
+"Full OLS","PlusMinus",TRUE
+"Full OLS","PIM",TRUE
+"Full OLS","SOG",TRUE
+"Full OLS","ATOI.min",TRUE
+"Full OLS","BLK",TRUE
+"Full OLS","HIT",TRUE
+"Full OLS","TAKE",TRUE
+"Full OLS","GIVE",TRUE
+"Full OLS","Length",TRUE
+"AIC + VIF","Pos",TRUE
+"AIC + VIF","Conference",FALSE
+"AIC + VIF","Award",TRUE
+"AIC + VIF","ELC",TRUE
+"AIC + VIF","Age",TRUE
+"AIC + VIF","GP",TRUE
+"AIC + VIF","PPG_rate",TRUE
+"AIC + VIF","G",FALSE
+"AIC + VIF","A",FALSE
+"AIC + VIF","PlusMinus",FALSE
+"AIC + VIF","PIM",FALSE
+"AIC + VIF","SOG",FALSE
+"AIC + VIF","ATOI.min",TRUE
+"AIC + VIF","BLK",TRUE
+"AIC + VIF","HIT",FALSE
+"AIC + VIF","TAKE",FALSE
+"AIC + VIF","GIVE",FALSE
+"AIC + VIF","Length",TRUE
+"Subset Cp","Pos",TRUE
+"Subset Cp","Conference",FALSE
+"Subset Cp","Award",TRUE
+"Subset Cp","ELC",TRUE
+"Subset Cp","Age",TRUE
+"Subset Cp","GP",TRUE
+"Subset Cp","PPG_rate",TRUE
+"Subset Cp","G",FALSE
+"Subset Cp","A",TRUE
+"Subset Cp","PlusMinus",FALSE
+"Subset Cp","PIM",FALSE
+"Subset Cp","SOG",FALSE
+"Subset Cp","ATOI.min",TRUE
+"Subset Cp","BLK",TRUE
+"Subset Cp","HIT",FALSE
+"Subset Cp","TAKE",FALSE
+"Subset Cp","GIVE",FALSE
+"Subset Cp","Length",TRUE
+"Subset BIC","Pos",TRUE
+"Subset BIC","Conference",FALSE
+"Subset BIC","Award",FALSE
+"Subset BIC","ELC",TRUE
+"Subset BIC","Age",TRUE
+"Subset BIC","GP",TRUE
+"Subset BIC","PPG_rate",FALSE
+"Subset BIC","G",FALSE
+"Subset BIC","A",FALSE
+"Subset BIC","PlusMinus",FALSE
+"Subset BIC","PIM",FALSE
+"Subset BIC","SOG",FALSE
+"Subset BIC","ATOI.min",TRUE
+"Subset BIC","BLK",TRUE
+"Subset BIC","HIT",FALSE
+"Subset BIC","TAKE",FALSE
+"Subset BIC","GIVE",FALSE
+"Subset BIC","Length",TRUE
+"Subset adjusted R2","Pos",TRUE
+"Subset adjusted R2","Conference",FALSE
+"Subset adjusted R2","Award",TRUE
+"Subset adjusted R2","ELC",TRUE
+"Subset adjusted R2","Age",TRUE
+"Subset adjusted R2","GP",TRUE
+"Subset adjusted R2","PPG_rate",TRUE
+"Subset adjusted R2","G",FALSE
+"Subset adjusted R2","A",TRUE
+"Subset adjusted R2","PlusMinus",FALSE
+"Subset adjusted R2","PIM",FALSE
+"Subset adjusted R2","SOG",TRUE
+"Subset adjusted R2","ATOI.min",TRUE
+"Subset adjusted R2","BLK",TRUE
+"Subset adjusted R2","HIT",FALSE
+"Subset adjusted R2","TAKE",FALSE
+"Subset adjusted R2","GIVE",FALSE
+"Subset adjusted R2","Length",TRUE
+"Forward adjusted R2","Pos",TRUE
+"Forward adjusted R2","Conference",FALSE
+"Forward adjusted R2","Award",TRUE
+"Forward adjusted R2","ELC",TRUE
+"Forward adjusted R2","Age",TRUE
+"Forward adjusted R2","GP",TRUE
+"Forward adjusted R2","PPG_rate",TRUE
+"Forward adjusted R2","G",FALSE
+"Forward adjusted R2","A",TRUE
+"Forward adjusted R2","PlusMinus",FALSE
+"Forward adjusted R2","PIM",FALSE
+"Forward adjusted R2","SOG",TRUE
+"Forward adjusted R2","ATOI.min",TRUE
+"Forward adjusted R2","BLK",TRUE
+"Forward adjusted R2","HIT",FALSE
+"Forward adjusted R2","TAKE",FALSE
+"Forward adjusted R2","GIVE",FALSE
+"Forward adjusted R2","Length",TRUE
+"Backward adjusted R2","Pos",TRUE
+"Backward adjusted R2","Conference",FALSE
+"Backward adjusted R2","Award",TRUE
+"Backward adjusted R2","ELC",TRUE
+"Backward adjusted R2","Age",TRUE
+"Backward adjusted R2","GP",TRUE
+"Backward adjusted R2","PPG_rate",TRUE
+"Backward adjusted R2","G",FALSE
+"Backward adjusted R2","A",TRUE
+"Backward adjusted R2","PlusMinus",FALSE
+"Backward adjusted R2","PIM",FALSE
+"Backward adjusted R2","SOG",TRUE
+"Backward adjusted R2","ATOI.min",TRUE
+"Backward adjusted R2","BLK",TRUE
+"Backward adjusted R2","HIT",FALSE
+"Backward adjusted R2","TAKE",FALSE
+"Backward adjusted R2","GIVE",FALSE
+"Backward adjusted R2","Length",TRUE
+"Lasso","Pos",TRUE
+"Lasso","Conference",TRUE
+"Lasso","Award",TRUE
+"Lasso","ELC",TRUE
+"Lasso","Age",TRUE
+"Lasso","GP",TRUE
+"Lasso","PPG_rate",TRUE
+"Lasso","G",TRUE
+"Lasso","A",FALSE
+"Lasso","PlusMinus",TRUE
+"Lasso","PIM",FALSE
+"Lasso","SOG",FALSE
+"Lasso","ATOI.min",TRUE
+"Lasso","BLK",TRUE
+"Lasso","HIT",TRUE
+"Lasso","TAKE",TRUE
+"Lasso","GIVE",FALSE
+"Lasso","Length",TRUE
